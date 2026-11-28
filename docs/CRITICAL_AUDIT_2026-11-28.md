@@ -13,7 +13,7 @@ data scientist or ML engineer would notice first.
 ### C1 — The reliability profile can be confidently wrong
 
 **Finding:** the restricted-feature audit released **13 A/B decisions and all 13
-were wrong** in the 100-replication `frej_050` confirmation. The true candidate
+were wrong** in the 100-replication `frej_050` extension. The true candidate
 advantage was ~0.53% of cost; the estimate put it ~7% worse. Bootstrap, cost
 stress, and full-policy checks all agreed with the wrong sign.
 
@@ -114,23 +114,34 @@ v1.1.0 plus a negative result; test counts varied.
 **Status: Fixed for the current-tree status lines and test/claim counts.** Some
 historical documents intentionally retain old numbers.
 
-### H8 — Paper/README claim language overstates safety
+### H8 - Paper/README claim language overstates safety
 
-**Finding:** “zero false certifications” and “reliability profile” language
+**Finding:** "zero false certifications" and "reliability profile" language
 survived after the restricted failure.
 
 **Status: Partially fixed.** The paper abstract, limitations, README, RESULTS,
 CLAIMS, and RELEASE_STATUS now report the 13/13 failure; the final paper rewrite
 still needs to make the negative result the organizing result.
 
+### H9 - False-certification bound formula was wrong for all-failure data
+
+**Finding:** the summary used `1 - 0.05**(1/released)` for every audit, which is
+the zero-failure upper bound. On 13/13 false certifications it produced 21%
+instead of the correct one-sided 95% lower bound of 79% and upper bound of 100%.
+The summary also hardcoded "20 replications" and "no false certifications".
+
+**Status: Fixed.** Clopper-Pearson bounds and dynamic replication text are
+implemented; `tests/test_summarize_audit.py` covers 0/2, 5/5, and 13/13.
+`check_claims.py` now asserts the correct bounds.
+
 ## 3. Medium
 
-### M1 — 60-rep negative result vs 100-rep confirmation
+### M1 — 60-rep negative result vs 100-rep extension
 
 **Finding:** the first negative result was 5/5 on 20 `frej_050` draws. The
-100-draw confirmation is 13/13.
+100-draw extension is 13/13 first-20 reuse plus 8/8 new draws.
 
-**Status: Fixed.** Canonical docs use the 100-rep confirmation.
+**Status: Fixed.** Canonical docs use the 100-rep extension.
 
 ### M2 — Case study and demo artifacts use different propensity paths
 

@@ -1,3 +1,5 @@
+# LEGACY: uses protected attributes and data/scored_test.parquet.
+# Use the restricted configs for new work.
 # Post-hoc label-holdout baseline.
 # The outcome model is fit on one random half of the observed labels and every
 # estimator is evaluated on the other half. Companion to

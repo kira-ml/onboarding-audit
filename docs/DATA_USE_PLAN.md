@@ -27,8 +27,8 @@ credit or fraud decisions about people.
 ## 2. Why this plan exists
 
 The BAF dataset is public, but “public” is not “unrestricted.” The dataset is
-**CC BY-NC-SA 4.0**; the repository code is Apache-2.0. The code license does not
-relicense the data. The plan keeps the project inside the dataset license and
+**CC BY-NC-SA 4.0**; the BAF repository code is Apache-2.0 and this project's
+code is MIT. Neither code license relicenses the data. The plan keeps the project inside the dataset license and
 keeps synthetic evidence from being presented as real-bank evidence.
 
 ## 3. License map
@@ -99,9 +99,9 @@ derived row-level adaptations at all.**
 ### 6.1 Known conflict: protected attributes
 
 The BAF datasheet names **age group, employment status, and income** as protected
-attributes. The current `scripts/prepare_baf.py` excludes neither
-`customer_age`, `employment_status`, nor `income` from `FEATURE_EXCLUDE`, so all
-three train the scores that the audit compares. The paper now discloses all three,
+attributes. `scripts/prepare_baf.py` now excludes `customer_age`,
+`employment_status`, and `income` by default; the legacy path can re-enable them
+with `--include-protected`. The legacy configs still reproduce the old scores. The paper now discloses all three,
 but disclosure is not remediation. This is a **critical blocker** for the
 BAF-suite audit and for any new BAF-based claim.
 
@@ -123,8 +123,8 @@ may proxy income or employment; monitor it as a potential proxy.
 1. Add `customer_age`, `employment_status`, and `income` to the default
    exclusion list in `scripts/prepare_baf.py`. **Done;**
    `--include-protected` is legacy-only.
-2. Rebuild the processed frame and verify the new hash. **Done for the
-   restricted frame; the canonical default is not yet switched.**
+2. Rebuild the processed frame and verify the new hash. **Done; the restricted
+   frame is the default output and its hash is pinned.**
 3. Rerun the main pilot, the sweep, the sensitivity study, and the reliability
    audit with the restricted feature set. **Partially done:** main 100-rep and
    the audit are committed; the sweep/sensitivity are not.

@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![CI](https://github.com/kira-ml/onboarding-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/kira-ml/onboarding-audit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-119%20passed-2ea44f?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/tests-121%20passed-2ea44f?style=flat-square)](tests/)
 [![Version](https://img.shields.io/badge/version-1.1.0-6f42c1?style=flat-square)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-review%20release-f59e0b?style=flat-square)](docs/ROADMAP.md)
 
@@ -25,7 +25,7 @@ full-policy fragility, and operational readiness, with an explicit A–D grade.
 
 ---
 
-> **Status:** `v1.1.0` Decision Reliability pre-release. **119 tests pass.** The
+> **Status:** `v1.1.0` Decision Reliability pre-release. **121 tests pass.** The
 > documentation is research-ready; the revised IEEEtran draft is in
 > [`paper/main.pdf`](paper/main.pdf). This is a simulation on public
 > synthetic data — **not** a production system, **not** a Philippine bank
@@ -119,7 +119,7 @@ which is which.
 | **Audit design** | Random post-hoc verification of approved applications + shadow scoring |
 | **Decision reliability** | Bootstrap P(better)/stability, calibration, cost-stress stability, full-policy grade |
 | **Interface** | Python package + `pilot`, `report`, `sensitivity`, `validate` CLI |
-| **Status** | v1.1.0 Decision Reliability pre-release · 119 tests · external review open · not production |
+| **Status** | v1.1.0 Decision Reliability pre-release · 121 tests · external review open · not production |
 
 ## Headline results
 
@@ -294,7 +294,7 @@ onboarding-audit/
 ├── configs/pilot.yaml     # pre-registered pilot configuration
 ├── docs/                  # research, methods, schema, audit, engineering
 ├── reports/               # committed pilot and sensitivity outputs
-├── tests/                 # 119 tests, including negative controls
+├── tests/                 # 121 tests, including negative controls
 ├── examples/              # synthetic log + CLI walkthrough
 ├── paper/                 # research notes; not a paper draft
 ├── data/                  # local processed BAF file (gitignored)
@@ -348,7 +348,7 @@ discipline, not a new estimator. The closest work is mapped in
 | Decision reliability profile | **Implemented** | Bootstrap stability, calibration, cost stress, full-policy, A–D grade in memo §4.2 and JSON |
 | Reliability audit | **Implemented** | Per-replication grades, false certifications, abstention; `configs/reliability_audit.yaml` |
 | Documentation set | **Implemented** | Methods, results, claims, threats, decisions, reproducibility, architecture, testing |
-| Test suite | **Implemented** | 119 tests, including negative controls |
+| Test suite | **Implemented** | 121 tests, including negative controls |
 | FiFAR capacity/analyst layer | **Planned** | Richer review-queue and analyst model |
 | Real bank / Philippine log | **Planned** | Partner needed; the public benchmark is the current evidence |
 | Bootstrap / randomization inference | **Planned** | Heavy-tail coverage in the covariate scenarios |
@@ -392,7 +392,7 @@ onboarding-audit demo --out reports/demo_reliability
 python scripts/check_claims.py
 ```
 
-Expected: **119 passed**, the demo memo, and **73/73** claim checks.
+Expected: **121 passed**, the demo memo, and **76/76** claim checks.
 
 ## Documentation
 

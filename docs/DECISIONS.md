@@ -779,7 +779,7 @@ about 0.53% of cost; the estimate put the candidate about 7% worse, and the
 bootstrap, cost stress, and full-policy check all agreed with the wrong sign.
 
 **Decision:** Do not run the BAF-suite audit as a success test. Do not claim the
-profile is safe, and do not tune a threshold until the five failures disappear.
+profile is safe, and do not tune a threshold until the 13 failures disappear.
 Redesign a materiality/bias guard, pre-register it, and test it on the restricted
 feature set with the failures included.
 

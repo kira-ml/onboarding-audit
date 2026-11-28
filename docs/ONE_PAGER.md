@@ -90,7 +90,7 @@ new policy is estimated on the subset the incumbent policy produced.
 - **Restricted-feature negative result:** removing `customer_age`,
   `employment_status`, and `income` preserved the main point estimates, but the
   100-replication `frej_050` audit released **13 A/B decisions, all 13 wrong**
-  (13/13 false certifications; 95% upper bound 21%). The grade is not a
+  (13/13 false certifications; 95% lower bound 79%). The grade is not a
   certification. See `RESTRICTED_FEATURE_AUDIT.md`.
 - **Propensity sensitivity:** with estimated action-level `e`, DR stays within
   **1.43%** with **93.5%** coverage; IPW **2.92% / 92.0%**. Under

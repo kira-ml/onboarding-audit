@@ -8,17 +8,17 @@ state is the last entry.
 **Change:** rebuilt BAF Base from the same 227,491 rows with
 `customer_age`, `employment_status`, and `income` removed from the score
 features. Main 100-rep point estimates held (DR max bias 1.33%, coverage
-92–95%, P(best) 60%; naive 291%/0%).
+92–95%, P(best) 60%; naive 288%/0%).
 
 **Failure:** the 60-replication reliability audit produced 5 A, 35 C, 20 D.
-A 100-replication `frej_050` confirmation released **13 A/B decisions, all
+A 100-replication `frej_050` extension released **13 A/B decisions, all
 13 wrong**. The true candidate advantage was ~0.53% of cost while the estimate
 put it ~7% worse. Bootstrap, cost stress, and full-policy checks all agreed
-with the wrong sign. False certifications: 13/13 (95% upper bound 21%).
+with the wrong sign. False certifications: 13/13 (95% lower bound 79%).
 
 **Decision:** D20 — stop the BAF-suite audit. Do not claim the profile is safe.
 Do not tune a threshold post-hoc. Redesign a materiality/bias guard,
-pre-register it, and test it with the five failures included.
+pre-register it, and test it with the 13 failures included.
 
 ## 2026-11-28 — BAF license and privacy verification
 
@@ -57,7 +57,7 @@ term the code uses; (vii) 0.94% is labeled as the maximum absolute bias (mean
 accuracy from 5/11 including gate-failed diagnostics; (ix) the audit JSON records
 `n_boot`; (x) `check_claims.py` now covers the audit, case, and demo numbers.
 
-**Verification:** 119 tests, 73/73 claim checks, 0 missing links; paper 6 body
+**Verification:** 121 tests, 76/76 claim checks, 0 missing links; paper 6 body
 pages plus references; audit counts unchanged.
 
 ## 2026-11-28 — Decision Reliability end-to-end, audit, and v1.1.0
@@ -78,7 +78,7 @@ unavailable calibration or operational-readiness dimension blocks A/B; any
 unavailable dimension forces C. A log with no rejected rows marks the structural
 dimension `not_applicable` instead of penalizing it. Added regression tests.
 
-**Verification:** 119 tests pass, 73/73 claim checks, 0 missing links, paper
+**Verification:** 121 tests pass, 76/76 claim checks, 0 missing links, paper
 compiles to 6 body pages + references. Audit numbers are unchanged after the
 grade-rule fix.
 

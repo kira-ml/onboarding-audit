@@ -7,10 +7,19 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from scipy.stats import beta
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "reports" / "reliability_audit" / "pilot.json"
 OUT_JSON = ROOT / "reports" / "reliability_audit" / "summary.json"
 OUT_MD = ROOT / "reports" / "reliability_audit" / "summary.md"
+
+
+def _binomial_bounds(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """One-sided 95% Clopper-Pearson bounds for k successes in n trials."""
+    lower = 0.0 if k == 0 else float(beta.ppf(alpha, k, n - k + 1))
+    upper = 1.0 if k == n else float(beta.ppf(1.0 - alpha, k + 1, n - k))
+    return lower, upper
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -61,8 +70,11 @@ def summarize(rows: list[dict]) -> dict:
         "false_certification_rate": (
             len(false_cert) / len(released) if released else None
         ),
+        "false_certification_lower95": (
+            _binomial_bounds(len(false_cert), len(released))[0] if released else None
+        ),
         "false_certification_upper95": (
-            1.0 - 0.05 ** (1.0 / len(released)) if released else None
+            _binomial_bounds(len(false_cert), len(released))[1] if released else None
         ),
     }
 
@@ -76,6 +88,15 @@ def main() -> None:
 
     payload = json.loads(args.pilot.read_text(encoding="utf-8"))
     rows = payload.get("reliability", [])
+    scenario_meta = payload.get("scenarios", [])
+    reps_by_scenario = {
+        str(s.get("scenario")): int(s.get("reps", 0)) for s in scenario_meta
+    }
+    reps_values = sorted(set(reps_by_scenario.values())) or [0]
+    if len(reps_values) == 1:
+        reps_text = f"{reps_values[0]} replications per scenario"
+    else:
+        reps_text = "replications vary by scenario; see the table"
     by_scenario = {}
     for scenario in sorted({r["scenario"] for r in rows}):
         by_scenario[scenario] = summarize(
@@ -84,12 +105,13 @@ def main() -> None:
     overall = summarize(rows)
     out = {
         "note": (
-            "Post-hoc reliability audit; 20 reps per scenario, 100 bootstrap "
+            f"Post-hoc reliability audit; {reps_text}; 100 bootstrap "
             "replicates per rep. A false certification is a wrong directional "
             "decision graded A/B. Abstention means the decision was withheld "
             "from release. `correct` is P0-correct; full-policy correctness is "
             "recorded separately in the pilot rows."
         ),
+        "reps_by_scenario": reps_by_scenario,
         "overall": overall,
         "by_scenario": by_scenario,
     }
@@ -100,7 +122,7 @@ def main() -> None:
         "",
         "**Status:** Post-hoc, 2026-11-28. **Not a pre-registered headline.**",
         "",
-        "20 replications per scenario; 100 bootstrap replicates per replication.",
+        f"{reps_text}; 100 bootstrap replicates per replication.",
         "A **false certification** is a wrong directional decision graded A/B.",
         "**Abstention** means the decision was withheld from release (not",
         "necessarily that the point estimate was inconclusive).",
@@ -142,8 +164,9 @@ def main() -> None:
             "- false certifications (released A/B and wrong): "
             f"**{overall['false_certification_n']}**"
             + (
-                f" of **{overall['released_n']}**; 95% upper bound "
-                f"**{overall['false_certification_upper95']:.0%}**"
+                f" of **{overall['released_n']}**; one-sided 95% bounds "
+                f"**[{overall['false_certification_lower95']:.0%}, "
+                f"{overall['false_certification_upper95']:.0%}]**"
                 if overall["released_n"]
                 else ""
             )
@@ -169,13 +192,19 @@ def main() -> None:
             f"| `{name}` | {s['n']} | {grade_str} | {s['released_n']} | "
             f"{acc} | {s['false_certification_n']} | {s['abstention_rate']:.0%} |"
         )
+    if overall["false_certification_n"] == 0:
+        read_line = "**Read:** the profile made no false certifications in this audit."
+    else:
+        read_line = (
+            f"**Read:** the profile made **{overall['false_certification_n']} false "
+            f"certifications out of {overall['released_n']} releases**."
+        )
     L += [
         "",
-        "**Read:** the profile is conservative. In this audit it made no false",
-        "certifications, but it withheld many close calls. That is the",
-        "reliability trade-off: the cost of caution is decision volume, not a",
-        "confident wrong decision. The sample is 20 replications per scenario; do",
-        "not over-read the percentages.",
+        read_line,
+        "It withheld many close calls. That is the reliability trade-off: the",
+        "cost of caution is decision volume, not a confident wrong decision.",
+        f"The sample is {reps_text}; do not over-read the percentages.",
     ]
     args.out_md.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"[reliability-audit] wrote {args.out_json}")

@@ -25,6 +25,8 @@ The restricted run:
 The processed frame matches the original on all 227,491 rows for label, amount,
 month, age, employment status, and income. The raw-file hash differs because the
 source file is a different public copy; the exact Kaggle version remains unpinned.
+This is therefore **not a bitwise same-source ablation**: it removes protected
+features but also changes the raw public copy. That confound is unresolved.
 
 Artifacts:
 
@@ -41,7 +43,7 @@ Artifacts:
 | DR mean coverage | 96.0% | **92–95%** |
 | DR P(select true best) | 72% | **60%** |
 | DR mean inversions | 0.29 | **0.41** |
-| Naive max absolute relative bias | 278% | **291%** |
+| Naive max absolute relative bias | 278% | **288%** |
 | Naive P(select true best) | 0% | **0%** |
 
 **Read:** the large naive-bias contrast survives; the DR ranking is weaker but
@@ -55,7 +57,7 @@ point-estimate result in the main scenario.
 | Grades | **5 A, 35 C, 20 D** |
 | A/B releases | **5 of 60** |
 | Correct A/B releases | **0 of 5** |
-| False certifications | **5 of 5** (95% upper bound 45%) |
+| False certifications | **5 of 5** (95% lower bound 55%) |
 | Directional decisions withheld | 6 of 11 |
 | Identified directional accuracy | **1 of 8 (12%)** |
 | All directional accuracy | **1 of 11 (9%)** |
@@ -67,17 +69,20 @@ the bootstrap agreed with the wrong sign (`P(candidate better)` 0.00–0.04), th
 3×3 cost grid was 9/9 stable, and the full-policy bound also said the incumbent
 was cheaper.
 
-### 3.1 100-replication `frej_050` confirmation
+### 3.1 100-replication `frej_050` extension
 
 Because the 60-replication audit has only 20 `frej_050` draws, the scenario was
-rerun with 100 replications. The failure is stronger, not weaker:
+rerun with 100 replications. This is an **extension, not an independent
+confirmation**: it uses the same seed, so the first 20 draws are the same as the
+60-replication run. The new evidence is 8/8 false certifications in the 80 new
+draws. The failure is stronger, not weaker:
 
 | Metric | Result |
 |---|---|
 | Grades | **13 A, 87 C** |
 | A/B releases | **13 of 100** |
 | Correct A/B releases | **0 of 13** |
-| False certifications | **13 of 13** (95% upper bound 21%) |
+| False certifications | **13 of 13** (95% lower bound 79%) |
 | Identified directional accuracy | **1 of 15 (7%)** |
 
 **Read:** every measured reliability dimension agreed with a biased estimate.

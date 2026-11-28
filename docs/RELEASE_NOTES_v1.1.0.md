@@ -84,8 +84,8 @@ The manuscript is refocused on Decision Reliability for Financial ML:
 
 ```bash
 pip install -e ".[dev,baf]"
-pytest -q                     # 119 passed
-python scripts/check_claims.py  # 73/73
+pytest -q                     # 121 passed
+python scripts/check_claims.py  # 76/76
 python scripts/check_links.py   # 0 missing
 onboarding-audit demo --out reports/demo_reliability
 onboarding-audit pilot --config configs/reliability_audit.yaml --out reports/reliability_audit --reliability-boot 100

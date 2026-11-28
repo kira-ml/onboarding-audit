@@ -13,7 +13,7 @@ correction that cannot pass a known-truth identity is not evidence.
 pytest -q
 ```
 
-Expected: **119 passed** in the current tree (92 at the v1.0.0 tag). The suite uses only synthetic or
+Expected: **121 passed** in the current tree (92 at the v1.0.0 tag). The suite uses only synthetic or
 small in-memory data; it does not require `data/scored_test.parquet`.
 
 The headline numbers are also checked directly against the committed JSON:

@@ -36,7 +36,7 @@ run, what passed, what failed, and what remains unverified.
 | OS | Windows 11 (local run) |
 | Package | `pip install -e ".[dev,baf]"` |
 | Test command | `pytest -q` |
-| Test result | **119 passed** in the current tree (92 at the `v1.0.0` tag) |
+| Test result | **121 passed** in the current tree (92 at the `v1.0.0` tag) |
 | Link check | `python scripts/check_links.py` → **0 missing links** |
 | CI | `.github/workflows/ci.yml`, Python 3.10–3.12; run 44918141562 green |
 
@@ -53,11 +53,12 @@ The CI workflow runs the tests, the demo, the claim check, and the link check.
 | Gate integration in the report | `tests/test_report.py` | pass |
 | 20-row demo withholds estimates | `tests/test_report.py::test_report_withholds_point_estimate_on_small_log` | pass |
 | End-to-end demo | `tests/test_demo.py` | pass |
-| Headline numbers match the committed JSON | `scripts/check_claims.py`, `tests/test_claims.py` | pass (73/73) |
+| Headline numbers match the committed JSON | `scripts/check_claims.py`, `tests/test_claims.py` | pass (76/76) |
 | Double robustness | `scripts/double_robustness.py`, `tests/test_double_robustness.py` | pass |
 | Temporal stability | `scripts/temporal_stability.py`, `reports/temporal_stability.json` | pass (both months) |
 | Bounds widen with the `P0` standard error | `tests/test_estimators.py` | pass |
 | Decision reliability profile | `tests/test_reliability.py`, `tests/test_report.py`; memo §4.2 | pass |
+| Restricted-feature audit | 100-replication `frej_050` | **FAIL**: 13/13 A/B releases wrong (95% lower bound 79%) |
 | F5 fields in the summary | `tests/test_metrics.py` | pass |
 
 ## 4. Identification gate
@@ -177,7 +178,7 @@ hash and the per-score column hashes, is in
 
 | Gate | Status |
 |---|---|
-| Tests pass | **pass** (119 in the current tree; 92 at the tag) |
+| Tests pass | **pass** (121 in the current tree; 92 at the tag) |
 | Link check | **pass** (0) |
 | Identification gate integrated and tested | **pass** |
 | Observation sweep committed | **pass** |

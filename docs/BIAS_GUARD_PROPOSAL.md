@@ -40,11 +40,14 @@ Using the committed 100-replication audit:
 | 13 A releases, relative effect range | **5.4–8.1%** |
 | Would a 10% floor block them? | **Yes, all 13** |
 | Case study (clear case) relative effect | **11.6%** — would pass |
-| Original main B relative effect | **~19%** — would pass |
+| Original main B relative effect | **~19%** — would pass on the estimate, but its true effect is ~3.8% |
+| Original `frej_050` A (correct) | ~8.8% — would be blocked |
 
 This is a **post-hoc** calculation. It shows the guard is capable of blocking the
 known failures; it does not prove the guard is safe or that 10% is the right
-threshold.
+threshold. More importantly, the original main B “passes” only because its
+estimate is biased upward; a floor on the estimate does not fix bias. The
+original correct `frej_050` A would be blocked. That trade-off is unresolved.
 
 ## 4. Why 10%
 

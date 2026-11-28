@@ -317,6 +317,20 @@ def main() -> int:
     checks.append(
         ("audit no-A/B release", float(audit["abstention_rate"]), 58.0 / 60.0)
     )
+    checks.append(
+        (
+            "audit 0/2 false-cert upper95",
+            float(audit["false_certification_upper95"]),
+            0.7764,
+        )
+    )
+    checks.append(
+        (
+            "audit 0/2 false-cert lower95",
+            float(audit["false_certification_lower95"]),
+            0.0,
+        )
+    )
     audit_pilot = _load(ROOT / "reports" / "reliability_audit" / "pilot.json")
     checks.append(
         ("audit bootstrap replicates", float(audit_pilot["reliability_n_boot"]), 100.0)
@@ -375,7 +389,14 @@ def main() -> int:
         (
             "restricted100 false-cert upper95",
             float(restricted100["false_certification_upper95"]),
-            0.2058,
+            1.0,
+        )
+    )
+    checks.append(
+        (
+            "restricted100 false-cert lower95",
+            float(restricted100["false_certification_lower95"]),
+            0.794,
         )
     )
     restricted_main = _load(ROOT / "reports" / "restricted_main100" / "pilot.json")

@@ -1,3 +1,5 @@
+# LEGACY: uses protected attributes and data/scored_test.parquet.
+# Use the restricted configs for new work.
 # Onboarding-audit pilot configuration.
 # See docs/PILOT_SPEC.md for the pre-registered protocol.
 

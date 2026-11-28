@@ -6,9 +6,9 @@ plan, and the restricted-feature negative result. The `v1.1.0` tag does not
 include those changes.
 **Previous tags:** `v1.0.2` (2026-11-27), `v1.0.1` (2026-11-26), and `v1.0.0` (2026-11-22).
 **Public-release gate:** **NOT MET.**
-**Publication decision:** published to GitHub as `v1.1.0` by owner decision on
-2026-11-28. The gate is **waived, not met**; this is not an externally validated
-release.
+**Publication decision:** published as a GitHub **pre-release tag** `v1.1.0`
+by owner decision on 2026-11-28. The external-validation gate is **waived, not
+met**; this is not an externally validated or public 1.0 release.
 
 **Supersession:** `v1.0.2` corrected the false “no peer-reviewed” claim and the
 uncited paper. `v1.1.0` adds the Decision Reliability Profile and the refocused
@@ -34,8 +34,8 @@ The V1 plan and its definition of done are in [`V1/README.md`](V1/README.md).
 
 | Gate | Status | Evidence |
 |---|---|---|
-| Tests pass | **pass** (119 at `v1.1.0`; 101 at `v1.0.2`; 92 at `v1.0.0`) | `pytest -q` |
-| Claim checks | **pass** (73/73) | `python scripts/check_claims.py` |
+| Tests pass | **pass** (121 at `v1.1.0`; 101 at `v1.0.2`; 92 at `v1.0.0`) | `pytest -q` |
+| Claim checks | **pass** (76/76) | `python scripts/check_claims.py` |
 | Link check | **pass** (0 missing) | `python scripts/check_links.py` |
 | Benchmark hash reproduced | **pass** | [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) |
 | Kaggle version pin | **open** | raw SHA recorded; exact Kaggle version not yet pinned |
@@ -55,9 +55,8 @@ created to freeze the reproducible artifact so reviewers can inspect a stable
 commit. It is not a claim that the external review happened.
 
 A hostile reviewer is right to ask why a `1.0.x`/`1.1.0` tag exists before the
-gate is met. The honest answer is: **the tags are review candidates, and the
-public release has not happened.** Do not describe `v1.1.0` as externally
-validated.
+gate is met. The honest answer is: **the tags are review candidates; the public
+1.0 release has not happened.** Do not describe `v1.1.0` as externally validated.
 
 ## 4. What v1.1.0 adds over v1.0.2
 

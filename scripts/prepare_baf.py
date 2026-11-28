@@ -37,6 +37,9 @@ import numpy as np
 import pandas as pd
 
 EXPECTED_SHA256 = "f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593"
+EXPECTED_SHA256_RESTRICTED = (
+    "9068d785662790e91e376a5c11bb7520b80e42fff5000e202edaf1eeeafa300d"
+)
 EXPECTED_ROWS = 227_491
 
 TRAIN_MONTHS = [0, 1, 2]
@@ -296,13 +299,16 @@ def main() -> int:
     import lightgbm
     import sklearn
 
+    expected_hash = (
+        EXPECTED_SHA256 if args.include_protected else EXPECTED_SHA256_RESTRICTED
+    )
     provenance = {
         "raw_path": args.raw.name,
         "raw_sha256": input_hash,
         "output_path": args.out.name,
         "output_sha256": output_hash,
-        "expected_sha256": EXPECTED_SHA256,
-        "sha_match": output_hash == EXPECTED_SHA256,
+        "expected_sha256": expected_hash,
+        "sha_match": output_hash == expected_hash,
         "rows": len(scored),
         "expected_rows": EXPECTED_ROWS,
         "months": sorted(int(m) for m in scored["month"].unique()),

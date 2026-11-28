@@ -1,3 +1,5 @@
+# LEGACY: uses protected attributes and data/scored_test.parquet.
+# Use the restricted configs for new work.
 # Post-hoc baseline sensitivity.
 # Companion to configs/pilot.yaml. Adds the action-weighted (Hajek) baseline to
 # the main and high-false-reject-cost scenarios. This is a post-hoc sensitivity,

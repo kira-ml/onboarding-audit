@@ -15,7 +15,7 @@ necessarily that the point estimate was inconclusive).
 - directional decisions withheld: **6** of **11** (55%)
 - identified directional accuracy (excluding gate-failed D): **1**/**8** (12%)
 - all directional decisions, including gate-failed D: **11**, P0-correct **1** (9%)
-- false certifications (released A/B and wrong): **5** of **5**; 95% upper bound **45%**
+- false certifications (released A/B and wrong): **5** of **5**; one-sided 95% bounds **[55%, 100%]**
 - no A/B release (not a directional-decision rate): **92%**
 
 ## By scenario
@@ -26,8 +26,7 @@ necessarily that the point estimate was inconclusive).
 | `frej_050` | 20 | A 5 / C 15 | 5 | 0% | 5 | 75% |
 | `main` | 20 | C 20 | 0 | n/a | 0 | 100% |
 
-**Read:** the profile is conservative. In this audit it made no false
-certifications, but it withheld many close calls. That is the
-reliability trade-off: the cost of caution is decision volume, not a
-confident wrong decision. The sample is 20 replications per scenario; do
-not over-read the percentages.
+**Read:** the profile made **5 false certifications out of 5 releases**.
+It withheld many close calls. That is the reliability trade-off: the
+cost of caution is decision volume, not a confident wrong decision.
+The sample is 20 replications per scenario; do not over-read the percentages.

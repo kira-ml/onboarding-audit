@@ -1,3 +1,5 @@
+# LEGACY: uses protected attributes and data/scored_test.parquet.
+# Use the restricted configs for new work.
 # V1 observation-rate robustness sweep.
 # 4 approve-label rates x 3 review-channel rates = 12 cells.
 # Everything else is fixed at the main pilot scenario.

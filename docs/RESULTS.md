@@ -471,7 +471,7 @@ and post-hoc; do not over-read the percentages. See
 
 Removing `customer_age`, `employment_status`, and `income` from the score
 features preserved the main point-estimate conclusions (DR max absolute bias
-**1.33%**, coverage **92–95%**, P(best) **60%**; naive still **291%** biased and
+**1.33%**, coverage **92–95%**, P(best) **60%**; naive still **288%** biased and
 0% P(best)). The reliability audit did **not** survive:
 
 | Metric | Result |
@@ -479,11 +479,11 @@ features preserved the main point-estimate conclusions (DR max absolute bias
 | Grades | **5 A, 35 C, 20 D** |
 | A/B releases | **5 of 60** |
 | Correct A/B releases | **0 of 5** |
-| False certifications | **5 of 5** (95% upper bound 45%) |
+| False certifications | **5 of 5** (95% lower bound 55%) |
 | Identified directional accuracy | **1 of 8 (12%)** |
 
-A 100-replication `frej_050` confirmation is stronger: **13 A, 87 C**, **13/13
-releases wrong**, false-certification upper bound **21%**, identified directional
+A 100-replication `frej_050` extension is stronger: **13 A, 87 C**, **13/13
+releases wrong**, false-certification lower bound **79%**, identified directional
 accuracy **1/15 (7%)**.
 
 The false certifications are in `frej_050`, where the true candidate
@@ -510,7 +510,7 @@ headline. The pre-registered H1–H6 remain the primary verdicts.
 
 ## 13. Negative controls
 
-`pytest -q`: **119 passed** in the current tree (92 at the v1.0.0 tag), including:
+`pytest -q`: **121 passed** in the current tree (92 at the v1.0.0 tag), including:
 
 - full-observation identity (IPW/DR equal the full mean when `e=1`);
 - full-audit identity (audit-only equals the approved mean);

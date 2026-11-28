@@ -1,5 +1,10 @@
 {
-  "note": "Post-hoc reliability audit; 20 reps per scenario, 100 bootstrap replicates per rep. A false certification is a wrong directional decision graded A/B. Abstention means the decision was withheld from release. `correct` is P0-correct; full-policy correctness is recorded separately in the pilot rows.",
+  "note": "Post-hoc reliability audit; 20 replications per scenario; 100 bootstrap replicates per rep. A false certification is a wrong directional decision graded A/B. Abstention means the decision was withheld from release. `correct` is P0-correct; full-policy correctness is recorded separately in the pilot rows.",
+  "reps_by_scenario": {
+    "main": 20,
+    "e001": 20,
+    "frej_050": 20
+  },
   "overall": {
     "n": 60,
     "grades": {
@@ -37,7 +42,8 @@
     "abstention_rate": 0.9666666666666667,
     "false_certification_n": 0,
     "false_certification_rate": 0.0,
-    "false_certification_upper95": 0.7763932022500211
+    "false_certification_lower95": 0.0,
+    "false_certification_upper95": 0.776393202250021
   },
   "by_scenario": {
     "e001": {
@@ -70,6 +76,7 @@
       "abstention_rate": 1.0,
       "false_certification_n": 0,
       "false_certification_rate": null,
+      "false_certification_lower95": null,
       "false_certification_upper95": null
     },
     "frej_050": {
@@ -103,6 +110,7 @@
       "abstention_rate": 0.95,
       "false_certification_n": 0,
       "false_certification_rate": 0.0,
+      "false_certification_lower95": 0.0,
       "false_certification_upper95": 0.95
     },
     "main": {
@@ -137,6 +145,7 @@
       "abstention_rate": 0.95,
       "false_certification_n": 0,
       "false_certification_rate": 0.0,
+      "false_certification_lower95": 0.0,
       "false_certification_upper95": 0.95
     }
   }
