@@ -31,7 +31,8 @@ rows and will be cleared before the demo.
 
 **Verification:** 147 tests; 2 PostgreSQL integration tests; 2 Streamlit AppTest
 checks; real HTTP demo completed in ~0.5 s with `prefer candidate`, grade A, and
-a 9,178-character memo; `alembic check` clean; `ruff check` clean.
+a 9,178-character memo; a real browser file upload completed a 20,000-row run;
+`alembic check` clean; `ruff check` clean.
 
 **Decisions:** D22 (architecture) and D23 (local-only security; rotate the
 recovered superuser password).

@@ -133,12 +133,20 @@ def _configs(url: str) -> list[str]:
     return ApiClient(url).configs()
 
 
+def _nav_changed() -> None:
+    st.session_state.page = st.session_state.nav
+
+
 def _go(page: str) -> None:
     st.session_state.page = page
     st.session_state.pop("pending_run", None)
-    if page == "Run detail" and st.session_state.get("run_id"):
+    if (
+        page == "Run detail"
+        and st.session_state.get("run_id")
+        and st.query_params.get("run") != st.session_state.run_id
+    ):
         st.query_params["run"] = st.session_state.run_id
-    elif page != "Run detail":
+    elif page != "Run detail" and st.query_params.get("run"):
         st.query_params.pop("run", None)
     st.rerun()
 
@@ -176,11 +184,11 @@ def _sidebar() -> str:
 
     if "page" not in st.session_state:
         st.session_state.page = "Overview"
-    page = st.sidebar.radio(
-        "Workspace", PAGES, index=PAGES.index(st.session_state.page)
-    )
+    if "nav" not in st.session_state or st.session_state.nav != st.session_state.page:
+        st.session_state.nav = st.session_state.page
+    page = st.sidebar.radio("Workspace", PAGES, key="nav", on_change=_nav_changed)
     st.session_state.page = page
-    if page != "Run detail":
+    if page != "Run detail" and st.query_params.get("run"):
         st.query_params.pop("run", None)
     st.sidebar.divider()
     st.sidebar.markdown(
@@ -218,6 +226,18 @@ def _load_css() -> None:
         .oa-muted { color:var(--oa-muted); font-size:.86rem; }
         div[data-testid="stMetric"] { border:1px solid #e2e8f0; border-radius:10px; padding:.55rem .75rem; }
         .stTabs [data-baseweb="tab-list"] { gap:1rem; }
+        @media (max-width: 1100px) {
+          div[data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+          div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
+            flex: 1 1 10rem !important;
+            min-width: 10rem !important;
+          }
+          div[data-testid="stHorizontalBlock"]:has(
+            > div[data-testid="stColumn"]:nth-child(2):last-child
+          ) > div[data-testid="stColumn"] {
+            flex: 1 1 100% !important;
+          }
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -285,7 +305,7 @@ def _overview() -> None:
     by_status = stats.get("by_status", {})
     cols[1].metric("Completed", by_status.get("completed", 0))
     cols[2].metric("Failed", by_status.get("failed", 0))
-    cols[3].metric("Avg duration", _fmt_duration(stats.get("avg_duration_ms")))
+    cols[3].metric("Avg time", _fmt_duration(stats.get("avg_duration_ms")))
 
     left, right = st.columns([1.1, 1])
     with left:
@@ -296,7 +316,7 @@ def _overview() -> None:
             "PostgreSQL, and returns a decision-reliability profile."
         )
         c1, c2 = st.columns(2)
-        if c1.button("New evaluation", type="primary", width="stretch"):
+        if c1.button("New run", type="primary", width="stretch"):
             _go("New evaluation")
         if c2.button(
             "Run demo", width="stretch", help="Run the committed synthetic case study"
@@ -947,6 +967,7 @@ def main() -> None:
     if run_param and "run_id" not in st.session_state:
         st.session_state.run_id = run_param
         st.session_state.page = "Run detail"
+        st.session_state.nav = "Run detail"
     page = _sidebar()
     if page == "Overview":
         _overview()

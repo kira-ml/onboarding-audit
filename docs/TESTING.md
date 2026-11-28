@@ -223,7 +223,7 @@ migrates both databases, and runs the integration test.
 | **No real-log test** | The report is tested on a synthetic 2,500-row log | Add a partner log or a public transaction log |
 | **No performance test** | The pilot is ~1.1k s for 700 replications; the report is fast | Add a timing smoke test if the CLI grows |
 | **No test that the memo numbers match the JSON** | The memo is generated from the same objects, but a formatting bug is possible | Add a snapshot test on a small log |
-| **No browser E2E** | AppTest exercises the Streamlit script but not a real browser session | Add Playwright against a running UI |
+| **No automated browser E2E** | AppTest plus a manual browser upload check cover the script and the upload path, but not a repeatable browser run | Add Playwright against a running UI |
 | **No concurrency/load test** | The in-process worker and row locks are tested only sequentially | Add duplicate-task, worker-crash, and load tests |
 | **No auth/tenant test** | Optional bearer auth is covered; roles and tenants are not implemented | Add auth and authorization tests with the feature |
 | **No backup/restore test** | The ledger is durable in PostgreSQL but recovery is unexercised | Add a restore drill and documented RPO/RTO |

@@ -257,6 +257,8 @@ Verified on 2026-11-29:
 | `tests/test_app_integration.py` | 2 passed against PostgreSQL |
 | `tests/test_streamlit_app.py` | 2 passed with the API running |
 | Real HTTP demo | completed in ~0.5 s; `prefer candidate`; memo 9,178 chars |
+| Browser upload flow | Streamlit file upload → FastAPI → completed 20,000-row run |
+| Deep link | `/?run=<uuid>` opens a completed run detail |
 | Database constraints | status, capacity, assumptions, boot, duration, hashes |
 | Streamlit bind | `127.0.0.1:8501` only, verified with `Get-NetTCPConnection` |
 | `alembic check` | no new upgrade operations |

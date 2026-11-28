@@ -24,6 +24,8 @@
 - Application tests: repository constraints and state transitions, API validation
   and security, real PostgreSQL pipeline integration, and Streamlit AppTest smoke
   coverage. Current suite: **147 tests**.
+- Streamlit light theme, compact run/history tables, wrapped reliability and audit
+  evidence, and `/?run=<uuid>` deep links to a completed run.
 
 ## [1.1.0] — 2026-11-28
 
