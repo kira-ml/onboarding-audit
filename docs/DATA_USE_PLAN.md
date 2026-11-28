@@ -6,8 +6,10 @@ paper claim derived from them.
 **Not legal advice.** A commercial use, redistribution, or ambiguous case needs
 counsel and the dataset owner's permission.
 
-**Latest result:** the restricted-feature audit failed (13/13 wrong A/B releases in the 100-replication confirmation);
-the BAF-suite audit remains on hold. See
+**Latest result:** the source/rebuild control is confounded. The archived Kaggle
+frame passed 15/15 but is not reproducible; current protected and restricted
+rebuilds failed 14/14 and 13/13. The feature effect is not identified; the BAF
+suite remains on hold. See
 [`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md).
 
 ---

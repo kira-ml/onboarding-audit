@@ -53,7 +53,7 @@ The pilot uses `data/scored_test.parquet`:
 - 227,491 rows, months 5–6 of the BAF account-opening data;
 - 39 columns;
 - SHA-256:
-  `f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593`.
+  `73650354109463154a90c9e55e9fe16afe6f6b0ed6f3762217c33cca980b8755`.
 
 The file is **not committed** (see `.gitignore`). Its provenance, column roles,
 and limitations are in [`DATA.md`](DATA.md) and
@@ -87,7 +87,7 @@ The script:
    and per-score column hashes.
 
 `--verify` exits non-zero if the output SHA-256 differs from
-`f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593`. A library
+`73650354109463154a90c9e55e9fe16afe6f6b0ed6f3762217c33cca980b8755`. A library
 upgrade that changes the scores is therefore visible, not silent. The verified
 rebuild record is in [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md).
 

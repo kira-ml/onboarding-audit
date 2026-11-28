@@ -454,6 +454,43 @@ def main() -> int:
             14.0,
         )
     )
+    current_protected = _load(
+        ROOT / "reports" / "reliability_audit_kaggle_protected_frej100" / "summary.json"
+    )["overall"]
+    checks.append(
+        (
+            "current protected releases",
+            float(current_protected["released_n"]),
+            14.0,
+        )
+    )
+    checks.append(
+        (
+            "current protected false certifications",
+            float(current_protected["false_certification_n"]),
+            14.0,
+        )
+    )
+    current_restricted = _load(
+        ROOT
+        / "reports"
+        / "reliability_audit_kaggle_restricted_frej100"
+        / "summary.json"
+    )["overall"]
+    checks.append(
+        (
+            "current restricted releases",
+            float(current_restricted["released_n"]),
+            13.0,
+        )
+    )
+    checks.append(
+        (
+            "current restricted false certifications",
+            float(current_restricted["false_certification_n"]),
+            13.0,
+        )
+    )
     restricted_main = _load(ROOT / "reports" / "restricted_main100" / "pilot.json")
     restricted_dr = [
         r

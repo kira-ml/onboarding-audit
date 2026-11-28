@@ -137,7 +137,7 @@ public synthetic data**, not a production estimate.
 | DR with a wrong `e` but correct outcome model | **+0.36%** | `reports/double_robustness.json` |
 | Temporal stability, month 5 / month 6 | naive **230% / 255%**; DR **0.89% / 0.43%**; naive P(best) **0% / 0%** | `reports/temporal_stability.json` |
 | Decision reliability audit (original features, 20 reps/scenario) | **2/60** A/B directional decisions released, both P0-correct; **0/2** false certifications (95% UB 78%); **9/11** directional decisions withheld (82%) | `reports/reliability_audit/summary.json` |
-| Source-copy control (100 reps, frej_050) | Kaggle **15/15 correct**; OpenML protected **14/14 wrong**; OpenML restricted **13/13 wrong**; feature effect not identified | `reports/reliability_audit_original_frej100/summary.json`, `reports/reliability_audit_openml_protected_frej100/summary.json` |
+| Source/rebuild control (100 reps, frej_050) | Archived Kaggle **15/15** but not reproducible; current protected **14/14 wrong**; restricted **13/13 wrong**; feature effect not identified | `reports/reliability_audit_original_frej100/`, `reports/reliability_audit_kaggle_protected_frej100/`, `reports/reliability_audit_kaggle_restricted_frej100/` |
 | Covariate propensity model under covariate-dependent observation | DR **2.48% / 89.5%**; IPW **1.97% / 91.5%** | `reports/propensity_sensitivity.json` |
 
 ### 7.3 Where it fails
@@ -179,9 +179,10 @@ intervals**, not confidence intervals.
    matrix, or audit design.
 9. **Protected-attribute disclosure.** The current BAF feature set includes
    `customer_age`, `employment_status`, and `income`, which are protected
-   attributes in the BAF datasheet. The source-copy control shows the feature effect is not identified: the
-   Kaggle frame passes 15/15, while the OpenML copy fails with and without the
-   protected attributes. The model is research-only and not deployable. See
+   attributes in the BAF datasheet. The source/rebuild control shows the feature effect is not identified: the
+   archived Kaggle frame passes 15/15 but is not reproducible; current protected
+   and restricted rebuilds fail 14/14 and 13/13. The model is research-only and
+   not deployable. See
    [`DATA_USE_PLAN.md`](DATA_USE_PLAN.md) §6.
 10. **Single maintainer.** Bus factor 1.
 

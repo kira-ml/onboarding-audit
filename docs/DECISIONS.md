@@ -772,10 +772,11 @@ commercial use is proposed without permission → stop and re-review before use.
 **Status:** Accepted. The BAF-suite audit is stopped.
 
 **Context:** Removing `customer_age`, `employment_status`, and `income` from the
-OpenML copy produced a 13/13 false-certification result. But the source-copy
-control showed the original Kaggle frame released 15/15 correct decisions, while
-the OpenML copy released 14/14 wrong **with the protected attributes included**
-and 13/13 wrong without them. The true ranking flips across copies. The 13/13
+OpenML copy produced a 13/13 false-certification result. The source/rebuild
+control showed the archived Kaggle frame released 15/15 correct, but it is not
+reproducible with the current deterministic builder. Rebuilding protected scores
+from the same raw file released 14/14 wrong; restricted scores released 13/13
+wrong. The true ranking flips between archived and rebuilt scores. The 13/13
 result is therefore not attributable to protected-attribute removal.
 
 **Decision:** Do not run the BAF-suite audit. Do not claim a protected-feature

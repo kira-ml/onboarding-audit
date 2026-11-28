@@ -16,7 +16,7 @@ committed description.
 | Columns | 39 |
 | Months | 5 and 6 |
 | Fraud rate | 1.2576% (`fraud_bool=1`) |
-| SHA-256 | `f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593` |
+| SHA-256 | `73650354109463154a90c9e55e9fe16afe6f6b0ed6f3762217c33cca980b8755` (current protected); `f37e0cfd26d68773231987389a8e2a930582ec7b3eb40aec1f15b0b6fec34100` (current restricted) |
 | Source | BAF (Jesus et al., NeurIPS 2022), processed by the archived V2 pipeline |
 | License | BAF **CC BY-NC-SA 4.0** (non-commercial); see [`DATA_SOURCES.md`](DATA_SOURCES.md) |
 

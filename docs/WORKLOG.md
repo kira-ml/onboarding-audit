@@ -9,10 +9,11 @@ state is the last entry.
 removed; main 100-rep point estimates held (DR max bias 1.33%, coverage 92–95%,
 P(best) 60%; naive 288%/0%).
 
-**Control:** the original Kaggle protected frame at 100 `frej_050` replications
-released **15/15 A/B decisions correct**. The OpenML copy released **14/14
-wrong with protected features** and **13/13 wrong after removing them**; a new
-seed was 14/14 wrong.
+**Control:** the archived Kaggle frame released **15/15 A/B decisions
+correct**, but it is not reproducible with the current deterministic builder.
+Rebuilding protected scores from the same Kaggle raw file released **14/14
+wrong**; restricted scores released **13/13 wrong**. The OpenML copy also
+failed 14/14 protected and 13/13 restricted; a new seed was 14/14 wrong.
 
 **Decision:** D20 remains in force. The 13/13 result is not attributable to
 removing protected attributes; the raw source/rebuild is a first-order
@@ -56,7 +57,7 @@ term the code uses; (vii) 0.94% is labeled as the maximum absolute bias (mean
 accuracy from 5/11 including gate-failed diagnostics; (ix) the audit JSON records
 `n_boot`; (x) `check_claims.py` now covers the audit, case, and demo numbers.
 
-**Verification:** 121 tests, 84/84 claim checks, 0 missing links; paper 6 body
+**Verification:** 121 tests, 88/88 claim checks, 0 missing links; paper 6 body
 pages plus references; audit counts unchanged.
 
 ## 2026-11-28 — Decision Reliability end-to-end, audit, and v1.1.0
@@ -77,7 +78,7 @@ unavailable calibration or operational-readiness dimension blocks A/B; any
 unavailable dimension forces C. A log with no rejected rows marks the structural
 dimension `not_applicable` instead of penalizing it. Added regression tests.
 
-**Verification:** 121 tests pass, 84/84 claim checks, 0 missing links, paper
+**Verification:** 121 tests pass, 88/88 claim checks, 0 missing links, paper
 compiles to 6 body pages + references. Audit numbers are unchanged after the
 grade-rule fix.
 

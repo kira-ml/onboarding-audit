@@ -467,25 +467,28 @@ reliability profile, not a volume-maximizing decision rule. The audit is small
 and post-hoc; do not over-read the percentages. See
 `reports/reliability_audit/summary.md`.
 
-## 11.3 Source-copy control (negative result, confounded)
+## 11.3 Source/rebuild control (negative result, confounded)
 
-The restricted-feature run was built from a different public copy (OpenML) than
-the original Kaggle frame. The source-copy control changes the interpretation:
+The archived Kaggle frame, a deterministic rebuild from the same raw file, and an
+OpenML copy give different audit outcomes:
 
 | Scores | Raw copy | True decision | A/B releases | Correct | False cert. |
 |---|---|---|---:|---:|---:|
-| Protected | Original Kaggle | keep incumbent (100/100) | **15** | **15** | **0** |
-| Protected | OpenML | prefer candidate (100/100) | **14** | **0** | **14** |
-| Restricted | OpenML | prefer candidate (100/100) | **13** | **0** | **13** |
+| Archived protected | Kaggle | keep incumbent (100/100) | **15** | **15** | **0** |
+| Current protected | Kaggle, same raw | prefer candidate (100/100) | **14** | **0** | **14** |
+| Current restricted | Kaggle, same raw | prefer candidate (100/100) | **13** | **0** | **13** |
+| OpenML protected | OpenML | prefer candidate (100/100) | **14** | **0** | **14** |
+| OpenML restricted | OpenML | prefer candidate (100/100) | **13** | **0** | **13** |
 
-The OpenML copy fails with and without protected attributes; the original Kaggle
-frame passes 15/15 at 100 replications. The 13/13 result is therefore **not
-attributable to removing protected attributes**. The true ranking itself changes
-across copies, so the raw source is a first-order reliability variable.
+The current deterministic rebuild fails with and without protected attributes.
+The archived 15/15 pass is **not reproducible** with the current builder, and the
+true ranking flips between archived and rebuilt protected scores. The 13/13
+result is therefore **not attributable to removing protected attributes**. Source
+and score rebuild are first-order reliability variables; both must be pinned
+before a feature claim.
 
 A new-seed OpenML run releases **14/14 wrong** (95% lower bound 81%), confirming
-the OpenML-copy failure is not a seed artifact. The exact Kaggle version and both
-same-source feature sets remain unresolved. See
+the OpenML-copy failure is not a seed artifact. See
 [`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md).
 
 ## 12. Verdicts

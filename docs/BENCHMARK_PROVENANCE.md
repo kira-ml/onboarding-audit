@@ -10,40 +10,43 @@ frame byte-for-byte from the public raw file, and pin the hashes and versions.
 
 | Item | Value |
 |---|---|
-| Command | `python scripts/prepare_baf.py --raw Base.csv --include-protected --out data/scored_test.parquet --verify` |
+| Command | `python scripts/prepare_baf.py --raw Base.csv --include-protected --out data/scored_test_kaggle_protected.parquet --verify` |
 | Default behavior | Protected attributes are excluded; `--include-protected` is legacy-only |
 | Raw input | BAF `Base.csv` |
-| Raw Kaggle version | **not recorded**; the current public release is version 2 (2023-11-29). Pin this before a public release. |
+| Raw Kaggle version | **version 2** (current public release; downloaded 2026-11-29) |
 | Data license | **CC BY-NC-SA 4.0**; see [`DATA_SOURCES.md`](DATA_SOURCES.md) |
 | Raw SHA-256 | `7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809` |
-| Output | `data/scored_test.parquet` |
-| Output SHA-256 | `f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593` |
-| Expected SHA-256 | `f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593` |
-| Match | **yes** |
+| Current protected output | `data/scored_test_kaggle_protected.parquet` |
+| Current protected SHA-256 | `73650354109463154a90c9e55e9fe16afe6f6b0ed6f3762217c33cca980b8755` |
+| Current restricted output | `data/scored_test_kaggle_restricted.parquet` |
+| Current restricted SHA-256 | `f37e0cfd26d68773231987389a8e2a930582ec7b3eb40aec1f15b0b6fec34100` |
+| Match (current protected/restricted) | **yes** |
 | Rows | 227,491 |
 | Months | 5, 6 |
 | Test fraud rate | 1.2576% |
 | scikit-learn | 1.7.2 |
-| lightgbm | 4.7.0 |
+| lightgbm | 4.7.0 (deterministic, single-threaded) |
 
-The rebuild matched the recorded hash on the first verified run. The hash covers
-the full 39-column parquet, not only the score columns.
+The current deterministic rebuild matches the pinned hashes. The hash covers the
+full 39-column parquet, not only the score columns.
 
-## 1.1 Restricted-feature source
+**Archived frame:** `data/scored_test.parquet` has SHA-256
+`f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593`.
+It is the v1.1.0 legacy frame and is **not reproducible** with the current
+deterministic builder; it is retained for historical audit records only.
 
-The restricted-feature audit used the public OpenML copy of BAF Base:
+## 1.1 Source variants
 
-| Item | Value |
-|---|---|
-| Source | `https://data.openml.org/datasets/0004/46646/dataset_46646.pq` |
-| Rows | 1,000,000 |
-| Local raw hash | `ecf04c8bd62aa808a822677987762d1d17822f95ff7d86100cc223e995944b09` |
-| Restricted output hash | `9068d785662790e91e376a5c11bb7520b80e42fff5000e202edaf1eeeafa300d` |
-| Row match | All 227,491 test rows match the original frame on label, amount, month, age, employment status, and income |
-| Excluded features | `customer_age`, `employment_status`, `income` |
+| Frame | Raw copy | SHA-256 | Use |
+|---|---|---|---|
+| Archived protected | Kaggle `Base.csv` | `f5ef?` | v1.1.0 historical result; not reproducible |
+| Current protected | Kaggle `Base.csv` | `7365?` | current same-source control |
+| Current restricted | Kaggle `Base.csv` | `f37e?` | current same-source ablation |
+| OpenML restricted | OpenML parquet | `9068?` | earlier restricted run; source differs |
 
-This pins the restricted copy, but it still does **not** prove which Kaggle
-version produced the original `Base.csv`. That remains an open release gate.
+The OpenML source is
+`https://data.openml.org/datasets/0004/46646/dataset_46646.pq`; its local raw
+hash is `ecf04c?`. It is not the same raw file as the Kaggle `Base.csv`.
 
 ## 2. Split
 
@@ -65,7 +68,7 @@ nuisance outcome model in the evaluation, not for the policy scores.
 |---|---|---|
 | Logistic regression (incumbent) | `p_fraud` | `C=10.0`, `max_iter=1000` |
 | Random forest (diagnostic) | `p_fraud_rf` | `n_estimators=400`, `random_state=42` |
-| LightGBM (candidate) | `p_fraud_lgbm` | `n_estimators=300`, `learning_rate=0.05`, `random_state=42` |
+| LightGBM (candidate) | `p_fraud_lgbm` | `n_estimators=300`, `learning_rate=0.05`, `random_state=42`, deterministic, single-threaded |
 
 The logistic regression is the V2 selected model; the LightGBM is the V2
 candidate. The selection criterion in V2 was mean realized cost under the

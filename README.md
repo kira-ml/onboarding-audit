@@ -49,12 +49,13 @@ full-policy fragility, and operational readiness, with an explicit A–D grade.
 > [`docs/RELIABILITY.md`](docs/RELIABILITY.md), and
 > [`docs/AUDIT_REPORT.md`](docs/AUDIT_REPORT.md).
 >
-> **Source-copy control (2026-11-29):** the original Kaggle frame released
-> **15/15 A/B decisions correct** at 100 replications. An OpenML copy released
-> **14/14 wrong with protected features and 13/13 wrong after removing them**.
-> The feature effect is not identified; the raw source is a first-order
-> reliability variable. Do not treat A/B as validated. See
-> [`docs/RESTRICTED_FEATURE_AUDIT.md`](docs/RESTRICTED_FEATURE_AUDIT.md).
+> **Source/rebuild control (2026-11-29):** the archived Kaggle frame released
+> **15/15 A/B decisions correct**, but it is **not reproducible** with the
+> current deterministic builder. Rebuilding the protected scores from the same
+> raw file released **14/14 wrong**; removing protected attributes released
+> **13/13 wrong**. The feature effect is not identified; source and score
+> rebuild are first-order reliability variables. Do not treat A/B as validated.
+> See [`docs/RESTRICTED_FEATURE_AUDIT.md`](docs/RESTRICTED_FEATURE_AUDIT.md).
 
 ## Why this exists
 
@@ -134,8 +135,8 @@ Monte Carlo intervals are in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 | Finding | Result | Reading |
 |---|---|---|
-| Reliability audit (original frame) | 2/60 A/B decisions released, both P0-correct; **no false certification observed** (0/2; 95% upper bound 78%); 100-rep `frej_050` extension 15/15 correct | safety-first profile; still not a certification |
-| Source-copy control | Original Kaggle **15/15 correct**; OpenML protected **14/14 wrong**; OpenML restricted **13/13 wrong** | source pin is a first-order reliability variable |
+| Reliability audit (archived frame) | 2/60 A/B decisions released, both P0-correct; **no false certification observed** (0/2; 95% upper bound 78%); archived 100-rep `frej_050` extension 15/15 correct | historical; not reproducible with current code |
+| Source/rebuild control | Archived Kaggle **15/15** but not reproducible; current protected **14/14 wrong**; restricted **13/13 wrong** | source and score pin are first-order reliability variables |
 | Naive evaluation bias | **+111.6% to +278.5%** main; **+7.8% to +538.5%** sweep (max across policies) | relative bias; **12/12** cells >5% for at least one policy; incumbent **1.5–218%**, 11/12 |
 | Naive ranking | **1.00 / 0%** main; **0.00 / 100%** at `frej_050` | mean pairwise inversions / P(select true best); ranking is cost-dependent |
 | Action-weighted baseline | main **2.9% / 62%**; `frej_050` **2.4% / 58%** | max relative bias / P(select true best); the naive gap is not just an unweighted-mean artifact |
@@ -394,7 +395,7 @@ onboarding-audit demo --out reports/demo_reliability
 python scripts/check_claims.py
 ```
 
-Expected: **121 passed**, the demo memo, and **84/84** claim checks.
+Expected: **121 passed**, the demo memo, and **88/88** claim checks.
 
 ## Documentation
 
@@ -422,7 +423,7 @@ Expected: **121 passed**, the demo memo, and **84/84** claim checks.
 | [`docs/SCHEMA.md`](docs/SCHEMA.md) | The decision-log schema |
 | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | BAF licensing, privacy, permitted use, and the go/no-go |
 | [`docs/DATA_USE_PLAN.md`](docs/DATA_USE_PLAN.md) | The BAF data-use, security, ethics, and publication protocol |
-| [`docs/RESTRICTED_FEATURE_AUDIT.md`](docs/RESTRICTED_FEATURE_AUDIT.md) | Source-copy control: Kaggle 15/15 correct; OpenML 14/14 and 13/13 wrong |
+| [`docs/RESTRICTED_FEATURE_AUDIT.md`](docs/RESTRICTED_FEATURE_AUDIT.md) | Source/rebuild control: archived 15/15 but not reproducible; current 14/14 and 13/13 wrong |
 | [`docs/BIAS_GUARD_PROPOSAL.md`](docs/BIAS_GUARD_PROPOSAL.md) | The post-hoc materiality guard candidate; not enabled |
 | [`docs/CRITICAL_AUDIT_2026-11-28.md`](docs/CRITICAL_AUDIT_2026-11-28.md) | The current credibility issue log and fix status |
 | [`docs/DATA_READINESS.md`](docs/DATA_READINESS.md) | Whether a real log can support the audit, and when to stop |

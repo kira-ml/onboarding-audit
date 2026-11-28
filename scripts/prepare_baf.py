@@ -36,9 +36,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-EXPECTED_SHA256 = "f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593"
+ARCHIVED_SHA256 = "f5efd6781431f229685df6c154f1a6e124849a323e3c45d258a09cf10f331593"
+EXPECTED_SHA256 = "73650354109463154a90c9e55e9fe16afe6f6b0ed6f3762217c33cca980b8755"
 EXPECTED_SHA256_RESTRICTED = (
-    "9068d785662790e91e376a5c11bb7520b80e42fff5000e202edaf1eeeafa300d"
+    "f37e0cfd26d68773231987389a8e2a930582ec7b3eb40aec1f15b0b6fec34100"
 )
 EXPECTED_ROWS = 227_491
 
@@ -87,6 +88,9 @@ PARAMS = {
         "learning_rate": 0.05,
         "verbose": -1,
         "random_state": 42,
+        "deterministic": True,
+        "force_col_wise": True,
+        "n_jobs": 1,
     },
 }
 
@@ -308,6 +312,7 @@ def main() -> int:
         "output_path": args.out.name,
         "output_sha256": output_hash,
         "expected_sha256": expected_hash,
+        "archived_sha256": ARCHIVED_SHA256,
         "sha_match": output_hash == expected_hash,
         "rows": len(scored),
         "expected_rows": EXPECTED_ROWS,

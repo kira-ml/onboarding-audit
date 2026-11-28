@@ -32,20 +32,24 @@ source file is a different public copy; the exact Kaggle version remains unpinne
 This is therefore **not a bitwise same-source ablation**: it removes protected
 features but also changes the raw public copy.
 
-## 2. Source-copy control
+## 2. Source and rebuild control
 
-All three runs use the same 100-replication `frej_050` design:
+All runs use the same 100-replication `frej_050` design:
 
 | Scores | Raw copy | True decision | A/B releases | Correct | False cert. |
 |---|---|---|---:|---:|---:|
-| Protected | Original Kaggle frame | keep incumbent (100/100) | **15** | **15** | **0** |
-| Protected | OpenML copy | prefer candidate (100/100) | **14** | **0** | **14** |
-| Restricted | OpenML copy | prefer candidate (100/100) | **13** | **0** | **13** |
+| Archived protected (`f5ef?`) | Kaggle | keep incumbent (100/100) | **15** | **15** | **0** |
+| Current protected (`7365?`) | Kaggle, same raw | prefer candidate (100/100) | **14** | **0** | **14** |
+| Current restricted (`f37e?`) | Kaggle, same raw | prefer candidate (100/100) | **13** | **0** | **13** |
+| OpenML protected | OpenML | prefer candidate (100/100) | **14** | **0** | **14** |
+| OpenML restricted | OpenML | prefer candidate (100/100) | **13** | **0** | **13** |
 
-**Read:** the source copy changes the true ranking and the score behavior. The
-OpenML failure is not caused by removing protected attributes, because the same
-OpenML copy fails with them included. The original Kaggle frame does not show the
-failure at 100 replications.
+**Read:** the current deterministic rebuild from the same Kaggle raw file fails
+with and without protected attributes. The archived frame passes, but it is
+**not reproducible** with the current builder. The true ranking flips between the
+archived and rebuilt protected scores, so the candidate policy itself is unstable
+to retraining. This is not a clean protected-attribute effect, and it is not
+evidence that the archived pass generalizes.
 
 ## 3. Main scenario, 100 replications
 
@@ -81,13 +85,15 @@ not a clean test of feature removal.
 
 This is not evidence that the code has a bug, and it is not evidence that
 removing protected attributes causes false certifications. It is evidence that
-the **raw source/rebuild pipeline is a first-order reliability variable**.
+the **raw source and score-rebuild pipeline are first-order reliability
+variables**.
 
-The source-copy control shows:
+The controls show:
 
-1. the original Kaggle frame can produce 15/15 correct releases;
-2. the OpenML copy fails with and without protected attributes;
-3. the true ranking itself changes across the two copies.
+1. the archived Kaggle frame produced 15/15 correct releases;
+2. a deterministic rebuild from the same raw file fails with and without
+   protected attributes;
+3. the true ranking itself changes across the archived and rebuilt scores.
 
 The cause is not isolated. Candidate causes are the BAF version/source
 differences, score-retraining differences, or a true-ranking change between

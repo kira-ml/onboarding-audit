@@ -180,14 +180,16 @@ not a propensity-misspecification stress test.
 These are **simulation** results on public synthetic BAF data. They demonstrate
 the reliability layer's behavior; they are not a bank estimate.
 
-### 4.3 Source-copy sensitivity
+### 4.3 Source and rebuild sensitivity
 
-The original Kaggle frame released **15/15 A/B decisions correct** at 100
-`frej_050` replications. An OpenML copy released **14/14 wrong with protected
-features** and **13/13 wrong after removing them**. The true ranking flips across
-copies, so the 13/13 result is **not attributable to protected-attribute removal**.
-The raw source is a first-order reliability variable; pin it before any feature
-claim. The profile is not a certification. See
+The archived Kaggle frame released **15/15 A/B decisions correct** at 100
+`frej_050` replications, but it is **not reproducible** with the current
+deterministic builder. Rebuilding protected scores from the same raw file
+released **14/14 wrong**; restricted scores released **13/13 wrong**. The true
+ranking flips between archived and rebuilt scores, so the 13/13 result is **not
+attributable to protected-attribute removal**. Source and score rebuild are
+first-order reliability variables; pin both before any feature claim. The
+profile is not a certification. See
 [`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md).
 
 ---

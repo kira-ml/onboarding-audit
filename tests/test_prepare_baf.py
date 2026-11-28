@@ -78,5 +78,6 @@ def test_provenance_doc_matches_script_constants():
     text = (ROOT / "docs" / "BENCHMARK_PROVENANCE.md").read_text(encoding="utf-8")
     assert module.EXPECTED_SHA256 in text
     assert module.EXPECTED_SHA256_RESTRICTED in text
+    assert module.ARCHIVED_SHA256 in text
     assert f"{module.EXPECTED_ROWS:,}" in text
     assert "7bf10a37ce07e72e14c1b09e5efee3d27261baff4facc7da767b0474dcf9b809" in text

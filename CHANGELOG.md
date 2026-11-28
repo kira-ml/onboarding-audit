@@ -2,14 +2,15 @@
 
 **Status:** Canonical version history.
 
-## [Unreleased] — source-copy control
+## [Unreleased] — source/rebuild control
 
-- Original Kaggle frame at 100 `frej_050` replications: **15/15 A/B decisions
-  correct**.
-- OpenML copy: **14/14 wrong with protected features**, **13/13 wrong after
-  removing them**; new seed 14/14 wrong.
+- Archived Kaggle frame at 100 `frej_050` replications: **15/15 A/B decisions
+  correct**, but **not reproducible** with the current deterministic builder.
+- Current protected rebuild from the same Kaggle raw file: **14/14 wrong**.
+- Current restricted rebuild: **13/13 wrong**.
+- OpenML copy: 14/14 protected and 13/13 restricted wrong; new seed 14/14 wrong.
 - The 13/13 result is therefore not attributable to removing protected
-  attributes. The raw source/rebuild is a first-order reliability variable.
+  attributes. Source and score rebuild are first-order reliability variables.
 - BAF-suite audit stopped (D20); the 10% materiality guard is withdrawn until a
   clean same-source ablation exists.
 
@@ -58,7 +59,7 @@ reliability of the decision, not the point estimate.
 
 ### Verification
 
-- 121 tests, 84/84 claim checks, 0 missing links, paper at 6 body pages plus
+- 121 tests, 88/88 claim checks, 0 missing links, paper at 6 body pages plus
   references; the 60-replication audit is unchanged after the grading fix.
 
 ## [1.0.2] — 2026-11-27

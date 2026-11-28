@@ -87,10 +87,11 @@ new policy is estimated on the subset the incumbent policy produced.
   released; both were P0-correct; **0 of 2 false certifications** (95% upper bound 78%); **9 of
   11 directional decisions withheld (82%)**. The profile is conservative; the
   cost of caution is decision volume.
-- **Source-copy control:** the original Kaggle frame released **15/15 A/B
-  decisions correct** at 100 replications; an OpenML copy released **14/14
-  wrong with protected features and 13/13 wrong after removing them**. The
-  feature effect is not identified; the raw source must be pinned. See
+- **Source/rebuild control:** the archived Kaggle frame released **15/15 A/B
+  decisions correct**, but it is not reproducible; a deterministic rebuild from
+  the same raw file released **14/14 wrong with protected features and 13/13
+  wrong after removing them**. The feature effect is not identified; source and
+  score pins are first-order reliability variables. See
   `RESTRICTED_FEATURE_AUDIT.md`.
 - **Propensity sensitivity:** with estimated action-level `e`, DR stays within
   **1.43%** with **93.5%** coverage; IPW **2.92% / 92.0%**. Under
@@ -152,8 +153,9 @@ project supplies the missing measurement layer.
 - The reject margin is bounded, not point-identified.
 - The A-D reliability grade is a decision aid, not a certification; the
   observation model and cost matrix remain assumptions.
-- The source-copy control shows the audit is sensitive to the raw BAF copy;
-  the feature effect is not identified. The grade is not a certification.
+- The source/rebuild control shows the audit is sensitive to the raw BAF copy
+  and score build; the feature effect is not identified. The grade is not a
+  certification.
 
 ## Reproduce
 
