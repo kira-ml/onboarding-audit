@@ -161,7 +161,7 @@ is 14/14. The original Kaggle copy is 15/15 correct.
 
 **Finding:** the guard is a proposal only.
 
-**Status: Open.** Must be pre-registered and tested before enabling.
+**Status: Withdrawn.** The source-copy control removed the basis for the 10% guard; do not enable it.
 
 ### M4 — No independent reproduction of the false certifications
 
