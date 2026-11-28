@@ -9,7 +9,7 @@
 - Main point estimates held (DR max bias 1.33%, coverage 92–95%, P(best) 60%;
   naive 288%/0%).
 - Reliability audit failed: 13 A/B releases, 0 correct in the 100-replication
-  `frej_050` confirmation; false certifications 13/13 (95% lower bound 79%).
+  `frej_050` extension; false certifications 13/13 (95% lower bound 79%); new seed 14/14 (81%).
 - BAF-suite audit stopped (D20). No claim that the profile is safe.
 
 ## [1.1.0] — 2026-11-28
@@ -57,7 +57,7 @@ reliability of the decision, not the point estimate.
 
 ### Verification
 
-- 121 tests, 76/76 claim checks, 0 missing links, paper at 6 body pages plus
+- 121 tests, 80/80 claim checks, 0 missing links, paper at 6 body pages plus
   references; the 60-replication audit is unchanged after the grading fix.
 
 ## [1.0.2] — 2026-11-27

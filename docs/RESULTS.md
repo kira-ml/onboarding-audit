@@ -484,7 +484,7 @@ features preserved the main point-estimate conclusions (DR max absolute bias
 
 A 100-replication `frej_050` extension is stronger: **13 A, 87 C**, **13/13
 releases wrong**, false-certification lower bound **79%**, identified directional
-accuracy **1/15 (7%)**.
+accuracy **1/15 (7%)**. A new-seed 100-replication run produced **14 A, 86 C**, **14/14 releases wrong** (95% lower bound 81%).
 
 The false certifications are in `frej_050`, where the true candidate
 advantage is about **0.53% of cost**. The estimate put the candidate about **7%

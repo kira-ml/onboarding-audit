@@ -89,8 +89,8 @@ new policy is estimated on the subset the incumbent policy produced.
   cost of caution is decision volume.
 - **Restricted-feature negative result:** removing `customer_age`,
   `employment_status`, and `income` preserved the main point estimates, but the
-  100-replication `frej_050` audit released **13 A/B decisions, all 13 wrong**
-  (13/13 false certifications; 95% lower bound 79%). The grade is not a
+  100-replication `frej_050` audit released **13 A/B decisions, all 13 wrong** (95% lower bound 79%); a new-seed
+  replication released **14, all 14 wrong** (lower bound 81%). The grade is not a
   certification. See `RESTRICTED_FEATURE_AUDIT.md`.
 - **Propensity sensitivity:** with estimated action-level `e`, DR stays within
   **1.43%** with **93.5%** coverage; IPW **2.92% / 92.0%**. Under
@@ -152,7 +152,7 @@ project supplies the missing measurement layer.
 - The reject margin is bounded, not point-identified.
 - The A-D reliability grade is a decision aid, not a certification; the
   observation model and cost matrix remain assumptions.
-- The restricted-feature audit released **13/13 wrong A/B decisions**; the
+- The restricted-feature audit released **13/13 wrong A/B decisions** (and 14/14 on a new seed); the
   profile is under revision and is not safe for near-ties without a bias guard.
 
 ## Reproduce

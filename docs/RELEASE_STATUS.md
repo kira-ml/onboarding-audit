@@ -35,7 +35,7 @@ The V1 plan and its definition of done are in [`V1/README.md`](V1/README.md).
 | Gate | Status | Evidence |
 |---|---|---|
 | Tests pass | **pass** (121 at `v1.1.0`; 101 at `v1.0.2`; 92 at `v1.0.0`) | `pytest -q` |
-| Claim checks | **pass** (76/76) | `python scripts/check_claims.py` |
+| Claim checks | **pass** (80/80) | `python scripts/check_claims.py` |
 | Link check | **pass** (0 missing) | `python scripts/check_links.py` |
 | Benchmark hash reproduced | **pass** | [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) |
 | Kaggle version pin | **open** | raw SHA recorded; exact Kaggle version not yet pinned |

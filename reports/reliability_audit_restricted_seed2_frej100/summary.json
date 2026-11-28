@@ -1,0 +1,78 @@
+{
+  "note": "Post-hoc reliability audit; 100 replications per scenario; 100 bootstrap replicates per rep. A false certification is a wrong directional decision graded A/B. Abstention means the decision was withheld from release. `correct` is P0-correct; full-policy correctness is recorded separately in the pilot rows.",
+  "reps_by_scenario": {
+    "frej_050": 100
+  },
+  "overall": {
+    "n": 100,
+    "grades": {
+      "C \u2014 collect more evidence": 86,
+      "A \u2014 decision-grade (conditional on assumptions)": 14
+    },
+    "grade_letters": {
+      "A": 14,
+      "C": 86
+    },
+    "decisions": {
+      "inconclusive": 83,
+      "keep incumbent": 16,
+      "prefer candidate": 1
+    },
+    "true_decisions": {
+      "prefer candidate": 100
+    },
+    "directional_n": 17,
+    "directional_correct_n": 1,
+    "directional_accuracy_all": 0.058823529411764705,
+    "released_n": 14,
+    "released_correct_n": 0,
+    "released_accuracy": 0.0,
+    "directional_withheld_n": 3,
+    "directional_withheld_rate": 0.17647058823529413,
+    "identified_directional_n": 17,
+    "identified_directional_correct_n": 1,
+    "identified_directional_accuracy": 0.058823529411764705,
+    "abstention_rate": 0.86,
+    "false_certification_n": 14,
+    "false_certification_rate": 1.0,
+    "false_certification_lower95": 0.8073638243498646,
+    "false_certification_upper95": 1.0
+  },
+  "by_scenario": {
+    "frej_050": {
+      "n": 100,
+      "grades": {
+        "C \u2014 collect more evidence": 86,
+        "A \u2014 decision-grade (conditional on assumptions)": 14
+      },
+      "grade_letters": {
+        "A": 14,
+        "C": 86
+      },
+      "decisions": {
+        "inconclusive": 83,
+        "keep incumbent": 16,
+        "prefer candidate": 1
+      },
+      "true_decisions": {
+        "prefer candidate": 100
+      },
+      "directional_n": 17,
+      "directional_correct_n": 1,
+      "directional_accuracy_all": 0.058823529411764705,
+      "released_n": 14,
+      "released_correct_n": 0,
+      "released_accuracy": 0.0,
+      "directional_withheld_n": 3,
+      "directional_withheld_rate": 0.17647058823529413,
+      "identified_directional_n": 17,
+      "identified_directional_correct_n": 1,
+      "identified_directional_accuracy": 0.058823529411764705,
+      "abstention_rate": 0.86,
+      "false_certification_n": 14,
+      "false_certification_rate": 1.0,
+      "false_certification_lower95": 0.8073638243498646,
+      "false_certification_upper95": 1.0
+    }
+  }
+}

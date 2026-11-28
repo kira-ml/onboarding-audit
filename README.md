@@ -392,7 +392,7 @@ onboarding-audit demo --out reports/demo_reliability
 python scripts/check_claims.py
 ```
 
-Expected: **121 passed**, the demo memo, and **76/76** claim checks.
+Expected: **121 passed**, the demo memo, and **80/80** claim checks.
 
 ## Documentation
 
@@ -420,7 +420,7 @@ Expected: **121 passed**, the demo memo, and **76/76** claim checks.
 | [`docs/SCHEMA.md`](docs/SCHEMA.md) | The decision-log schema |
 | [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | BAF licensing, privacy, permitted use, and the go/no-go |
 | [`docs/DATA_USE_PLAN.md`](docs/DATA_USE_PLAN.md) | The BAF data-use, security, ethics, and publication protocol |
-| [`docs/RESTRICTED_FEATURE_AUDIT.md`](docs/RESTRICTED_FEATURE_AUDIT.md) | The restricted-feature negative result: 13/13 wrong A/B releases |
+| [`docs/RESTRICTED_FEATURE_AUDIT.md`](docs/RESTRICTED_FEATURE_AUDIT.md) | The restricted-feature negative result: 13/13 wrong A/B releases, 14/14 on a new seed |
 | [`docs/BIAS_GUARD_PROPOSAL.md`](docs/BIAS_GUARD_PROPOSAL.md) | The post-hoc materiality guard candidate; not enabled |
 | [`docs/CRITICAL_AUDIT_2026-11-28.md`](docs/CRITICAL_AUDIT_2026-11-28.md) | The current credibility issue log and fix status |
 | [`docs/DATA_READINESS.md`](docs/DATA_READINESS.md) | Whether a real log can support the audit, and when to stop |

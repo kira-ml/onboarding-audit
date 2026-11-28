@@ -399,6 +399,33 @@ def main() -> int:
             0.794,
         )
     )
+    restricted_seed2 = _load(
+        ROOT / "reports" / "reliability_audit_restricted_seed2_frej100" / "summary.json"
+    )["overall"]
+    checks.append(
+        (
+            "restricted seed2 grade A",
+            float(restricted_seed2["grade_letters"].get("A", 0)),
+            14.0,
+        )
+    )
+    checks.append(
+        ("restricted seed2 releases", float(restricted_seed2["released_n"]), 14.0)
+    )
+    checks.append(
+        (
+            "restricted seed2 false certifications",
+            float(restricted_seed2["false_certification_n"]),
+            14.0,
+        )
+    )
+    checks.append(
+        (
+            "restricted seed2 false-cert lower95",
+            float(restricted_seed2["false_certification_lower95"]),
+            0.8074,
+        )
+    )
     restricted_main = _load(ROOT / "reports" / "restricted_main100" / "pilot.json")
     restricted_dr = [
         r

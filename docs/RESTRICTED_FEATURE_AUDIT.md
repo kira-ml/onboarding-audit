@@ -32,8 +32,11 @@ Artifacts:
 
 - `reports/restricted_main100/` — 100-replication main scenario
 - `reports/reliability_audit_restricted/` — 60-replication reliability audit
+- `reports/reliability_audit_restricted_frej100/` — 100-replication `frej_050` extension
+- `reports/reliability_audit_restricted_seed2_frej100/` — new-seed 100-replication confirmation
 - `configs/pilot_restricted.yaml`
 - `configs/reliability_audit_restricted.yaml`
+- `configs/reliability_audit_restricted_seed2.yaml`
 
 ## 2. Main scenario, 100 replications
 
@@ -84,6 +87,11 @@ draws. The failure is stronger, not weaker:
 | Correct A/B releases | **0 of 13** |
 | False certifications | **13 of 13** (95% lower bound 79%) |
 | Identified directional accuracy | **1 of 15 (7%)** |
+
+A second 100-replication run with a **new seed** (`20261121`) produced the same
+failure: **14 A, 86 C**, **14/14 releases wrong**; false-certification 95% lower
+bound **81%**; identified directional accuracy **1/17 (6%)**. The seed is not the
+cause. The source-copy confound remains.
 
 **Read:** every measured reliability dimension agreed with a biased estimate.
 The profile had no diagnostic that could see the bias. A near-tie plus a small

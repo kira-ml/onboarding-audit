@@ -14,7 +14,8 @@ features. Main 100-rep point estimates held (DR max bias 1.33%, coverage
 A 100-replication `frej_050` extension released **13 A/B decisions, all
 13 wrong**. The true candidate advantage was ~0.53% of cost while the estimate
 put it ~7% worse. Bootstrap, cost stress, and full-policy checks all agreed
-with the wrong sign. False certifications: 13/13 (95% lower bound 79%).
+with the wrong sign. False certifications: 13/13 (95% lower bound 79%); a
+new-seed 100-replication run produced 14/14 (81% lower bound).
 
 **Decision:** D20 — stop the BAF-suite audit. Do not claim the profile is safe.
 Do not tune a threshold post-hoc. Redesign a materiality/bias guard,
@@ -57,7 +58,7 @@ term the code uses; (vii) 0.94% is labeled as the maximum absolute bias (mean
 accuracy from 5/11 including gate-failed diagnostics; (ix) the audit JSON records
 `n_boot`; (x) `check_claims.py` now covers the audit, case, and demo numbers.
 
-**Verification:** 121 tests, 76/76 claim checks, 0 missing links; paper 6 body
+**Verification:** 121 tests, 80/80 claim checks, 0 missing links; paper 6 body
 pages plus references; audit counts unchanged.
 
 ## 2026-11-28 — Decision Reliability end-to-end, audit, and v1.1.0
@@ -78,7 +79,7 @@ unavailable calibration or operational-readiness dimension blocks A/B; any
 unavailable dimension forces C. A log with no rejected rows marks the structural
 dimension `not_applicable` instead of penalizing it. Added regression tests.
 
-**Verification:** 121 tests pass, 76/76 claim checks, 0 missing links, paper
+**Verification:** 121 tests pass, 80/80 claim checks, 0 missing links, paper
 compiles to 6 body pages + references. Audit numbers are unchanged after the
 grade-rule fix.
 

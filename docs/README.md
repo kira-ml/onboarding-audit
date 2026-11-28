@@ -167,6 +167,7 @@ These are outputs, not editable sources:
 | [`../reports/restricted_main100/pilot.json`](../reports/restricted_main100/pilot.json) | yes | `onboarding-audit pilot --config configs/pilot_restricted.yaml --scenarios main` |
 | [`../reports/reliability_audit_restricted/summary.md`](../reports/reliability_audit_restricted/summary.md) | yes | `onboarding-audit pilot --config configs/reliability_audit_restricted.yaml --reliability-boot 100` |
 | [`../reports/reliability_audit_restricted_frej100/summary.md`](../reports/reliability_audit_restricted_frej100/summary.md) | yes | Same config, `--scenarios frej_050 --reps 100`; 13/13 false certifications |
+| [`../reports/reliability_audit_restricted_seed2_frej100/summary.md`](../reports/reliability_audit_restricted_seed2_frej100/summary.md) | yes | New seed `20261121`, 100 reps; 14/14 false certifications |
 | [`../reports/case_reliability/report.json`](../reports/case_reliability/report.json) | yes | `onboarding-audit report` on `examples/case_log.csv`, `--out reports/case_reliability` |
 | [`../reports/case_reliability/report.md`](../reports/case_reliability/report.md) | yes | Same run; grade A memo |
 | [`../reports/demo_reliability/report.json`](../reports/demo_reliability/report.json) | yes | `onboarding-audit demo --out reports/demo_reliability` |

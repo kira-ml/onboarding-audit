@@ -13,15 +13,15 @@ data scientist or ML engineer would notice first.
 ### C1 — The reliability profile can be confidently wrong
 
 **Finding:** the restricted-feature audit released **13 A/B decisions and all 13
-were wrong** in the 100-replication `frej_050` extension. The true candidate
-advantage was ~0.53% of cost; the estimate put it ~7% worse. Bootstrap, cost
+were wrong** in the 100-replication `frej_050` extension, and **14/14 were
+wrong** in a new-seed replication. The true candidate advantage was ~0.53% of cost; the estimate put it ~7% worse. Bootstrap, cost
 stress, and full-policy checks all agreed with the wrong sign.
 
 **Why it matters:** this is the project's central safety claim, and it fails on
 the protected-attribute-free feature set. A reviewer will ask why the profile is
 called decision-grade.
 
-**Status: Open.** Reported in `RESTRICTED_FEATURE_AUDIT.md`, paper, README, and
+**Status: Open (root cause); seed replication fixed.** Reported in `RESTRICTED_FEATURE_AUDIT.md`, paper, README, and
 `CLAIMS.md`; D20 stops the BAF-suite audit. A guard is proposed but not enabled.
 
 ### C2 — Protected attributes remain in the default feature pipeline

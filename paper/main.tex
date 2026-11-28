@@ -216,7 +216,7 @@ The synthetic case study (20,000 rows, known truth, provided observation probabi
 A post-hoc audit (20 reps/scenario, 100 bootstraps) grades every decision. Main: 19 C, one B; lowest label rate: all D; high false-reject cost: 19 C, one A. Only 2/60 replications are released (A/B), both P0-correct; no false certification was observed (0/2; 95\% upper bound 78\%). Nine of 11 directional decisions are withheld (82\%); identified directional accuracy is 4/7 (1/4 in main). The audit is small and post-hoc.
 
 \subsection{Restricted-feature failure}
-Removing the protected attributes keeps DR close (max absolute bias 1.33\%, $P(\text{best})=60\%$), but the ranking is weaker; the 100-replication \texttt{frej\_050} audit releases \textbf{13 A/B decisions, all wrong} (95\% lower bound 79\%). The true advantage is 0.53\% of cost; the estimate is 7\% worse. Bootstrap, cost stress, and full policy agree with the wrong sign. The grade is not a certification.
+Removing the protected attributes keeps DR close (max absolute bias 1.33\%, $P(\text{best})=60\%$), but the ranking is weaker; the 100-replication \texttt{frej\_050} audit releases \textbf{13 A/B decisions, all wrong} (95\% lower bound 79\%); a new-seed replication releases 14, all wrong (81\% lower bound). The true advantage is 0.53\% of cost; the estimate is 7\% worse. Bootstrap, cost stress, and full policy agree with the wrong sign. The grade is not a certification.
 
 \section{Discussion}
 
