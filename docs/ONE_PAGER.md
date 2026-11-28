@@ -3,7 +3,8 @@
 **Project:** Onboarding Audit — **Decision Reliability for Financial ML**:
 account-opening fraud policy evaluation under selective and delayed labels.
 **Author:** Ken Ira Lacson Talingting.
-**Status:** v1.1.0 Decision Reliability pre-release; external review pending.
+**Status:** Current working tree (2026-11-29); `v1.1.0` tag plus the
+restricted-feature negative result. External review pending.
 Results from the pre-registered pilot, the observation-rate sweep, the propensity
 sensitivity, the covariate sensitivity, and the reliability audit.
 
@@ -83,8 +84,14 @@ new policy is estimated on the subset the incumbent policy produced.
   candidate. Fully reproducible; see `CASE_STUDY.md`.
 - **Reliability audit:** 60 replications across main, low-label, and high
   false-reject-cost scenarios. Only **2/60** A/B directional decisions were
-  released; both were P0-correct; **0 of 2 false certifications** (95% upper bound 78%); **9 of 11 directional decisions withheld (82%)**.
-  The profile is conservative; the cost of caution is decision volume.
+  released; both were P0-correct; **0 of 2 false certifications** (95% upper bound 78%); **9 of
+  11 directional decisions withheld (82%)**. The profile is conservative; the
+  cost of caution is decision volume.
+- **Restricted-feature negative result:** removing `customer_age`,
+  `employment_status`, and `income` preserved the main point estimates, but the
+  100-replication `frej_050` audit released **13 A/B decisions, all 13 wrong**
+  (13/13 false certifications; 95% upper bound 21%). The grade is not a
+  certification. See `RESTRICTED_FEATURE_AUDIT.md`.
 - **Propensity sensitivity:** with estimated action-level `e`, DR stays within
   **1.43%** with **93.5%** coverage; IPW **2.92% / 92.0%**. Under
   outcome-dependent labels with estimated `e`, only audit-only is honest
@@ -143,8 +150,10 @@ project supplies the missing measurement layer.
   approximation, and heavy-tailed weights can undercover the interval.
 - The audit design requires legal/risk review.
 - The reject margin is bounded, not point-identified.
-- The A–D reliability grade is a decision aid, not a certification; the
+- The A-D reliability grade is a decision aid, not a certification; the
   observation model and cost matrix remain assumptions.
+- The restricted-feature audit released **13/13 wrong A/B decisions**; the
+  profile is under revision and is not safe for near-ties without a bias guard.
 
 ## Reproduce
 
