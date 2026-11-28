@@ -180,13 +180,14 @@ not a propensity-misspecification stress test.
 These are **simulation** results on public synthetic BAF data. They demonstrate
 the reliability layer's behavior; they are not a bank estimate.
 
-### 4.3 Restricted-feature failure
+### 4.3 Source-copy sensitivity
 
-Removing `customer_age`, `employment_status`, and `income` preserved the main
-point estimates but failed the release test: **13 A/B releases, 0 correct** in the 100-replication
-`frej_050` confirmation, where the true candidate advantage is only about 0.53% of cost.
-The bootstrap, cost stress, and full-policy check all agreed with the wrong sign.
-The profile is not a certification and is under revision. See
+The original Kaggle frame released **15/15 A/B decisions correct** at 100
+`frej_050` replications. An OpenML copy released **14/14 wrong with protected
+features** and **13/13 wrong after removing them**. The true ranking flips across
+copies, so the 13/13 result is **not attributable to protected-attribute removal**.
+The raw source is a first-order reliability variable; pin it before any feature
+claim. The profile is not a certification. See
 [`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md).
 
 ---
