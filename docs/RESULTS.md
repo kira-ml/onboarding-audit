@@ -467,31 +467,26 @@ reliability profile, not a volume-maximizing decision rule. The audit is small
 and post-hoc; do not over-read the percentages. See
 `reports/reliability_audit/summary.md`.
 
-## 11.3 Restricted-feature audit (negative result)
+## 11.3 Source-copy control (negative result, confounded)
 
-Removing `customer_age`, `employment_status`, and `income` from the score
-features preserved the main point-estimate conclusions (DR max absolute bias
-**1.33%**, coverage **92–95%**, P(best) **60%**; naive still **288%** biased and
-0% P(best)). The reliability audit did **not** survive:
+The restricted-feature run was built from a different public copy (OpenML) than
+the original Kaggle frame. The source-copy control changes the interpretation:
 
-| Metric | Result |
-|---|---|
-| Grades | **5 A, 35 C, 20 D** |
-| A/B releases | **5 of 60** |
-| Correct A/B releases | **0 of 5** |
-| False certifications | **5 of 5** (95% lower bound 55%) |
-| Identified directional accuracy | **1 of 8 (12%)** |
+| Scores | Raw copy | True decision | A/B releases | Correct | False cert. |
+|---|---|---|---:|---:|---:|
+| Protected | Original Kaggle | keep incumbent (100/100) | **15** | **15** | **0** |
+| Protected | OpenML | prefer candidate (100/100) | **14** | **0** | **14** |
+| Restricted | OpenML | prefer candidate (100/100) | **13** | **0** | **13** |
 
-A 100-replication `frej_050` extension is stronger: **13 A, 87 C**, **13/13
-releases wrong**, false-certification lower bound **79%**, identified directional
-accuracy **1/15 (7%)**. A new-seed 100-replication run produced **14 A, 86 C**, **14/14 releases wrong** (95% lower bound 81%).
+The OpenML copy fails with and without protected attributes; the original Kaggle
+frame passes 15/15 at 100 replications. The 13/13 result is therefore **not
+attributable to removing protected attributes**. The true ranking itself changes
+across copies, so the raw source is a first-order reliability variable.
 
-The false certifications are in `frej_050`, where the true candidate
-advantage is about **0.53% of cost**. The estimate put the candidate about **7%
-worse**; the bootstrap, 3×3 cost stress, and full-policy bound all agreed with
-the wrong sign. This is a failure of the grade, not a coding defect. See
-[`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md) and
-`reports/reliability_audit_restricted_frej100/summary.md`.
+A new-seed OpenML run releases **14/14 wrong** (95% lower bound 81%), confirming
+the OpenML-copy failure is not a seed artifact. The exact Kaggle version and both
+same-source feature sets remain unresolved. See
+[`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md).
 
 ## 12. Verdicts
 

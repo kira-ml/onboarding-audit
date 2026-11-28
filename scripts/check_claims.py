@@ -426,6 +426,34 @@ def main() -> int:
             0.8074,
         )
     )
+    original100 = _load(
+        ROOT / "reports" / "reliability_audit_original_frej100" / "summary.json"
+    )["overall"]
+    checks.append(("original100 releases", float(original100["released_n"]), 15.0))
+    checks.append(
+        (
+            "original100 false certifications",
+            float(original100["false_certification_n"]),
+            0.0,
+        )
+    )
+    openml_protected = _load(
+        ROOT / "reports" / "reliability_audit_openml_protected_frej100" / "summary.json"
+    )["overall"]
+    checks.append(
+        (
+            "openml protected releases",
+            float(openml_protected["released_n"]),
+            14.0,
+        )
+    )
+    checks.append(
+        (
+            "openml protected false certifications",
+            float(openml_protected["false_certification_n"]),
+            14.0,
+        )
+    )
     restricted_main = _load(ROOT / "reports" / "restricted_main100" / "pilot.json")
     restricted_dr = [
         r

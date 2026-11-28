@@ -2,15 +2,16 @@
 
 **Status:** Canonical version history.
 
-## [Unreleased] — restricted-feature negative result
+## [Unreleased] — source-copy control
 
-- Rebuilt the BAF scores without `customer_age`, `employment_status`, and
-  `income`.
-- Main point estimates held (DR max bias 1.33%, coverage 92–95%, P(best) 60%;
-  naive 288%/0%).
-- Reliability audit failed: 13 A/B releases, 0 correct in the 100-replication
-  `frej_050` extension; false certifications 13/13 (95% lower bound 79%); new seed 14/14 (81%).
-- BAF-suite audit stopped (D20). No claim that the profile is safe.
+- Original Kaggle frame at 100 `frej_050` replications: **15/15 A/B decisions
+  correct**.
+- OpenML copy: **14/14 wrong with protected features**, **13/13 wrong after
+  removing them**; new seed 14/14 wrong.
+- The 13/13 result is therefore not attributable to removing protected
+  attributes. The raw source/rebuild is a first-order reliability variable.
+- BAF-suite audit stopped (D20); the 10% materiality guard is withdrawn until a
+  clean same-source ablation exists.
 
 ## [1.1.0] — 2026-11-28
 
@@ -57,7 +58,7 @@ reliability of the decision, not the point estimate.
 
 ### Verification
 
-- 121 tests, 80/80 claim checks, 0 missing links, paper at 6 body pages plus
+- 121 tests, 84/84 claim checks, 0 missing links, paper at 6 body pages plus
   references; the 60-replication audit is unchanged after the grading fix.
 
 ## [1.0.2] — 2026-11-27

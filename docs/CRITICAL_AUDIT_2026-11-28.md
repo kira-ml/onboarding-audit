@@ -10,21 +10,24 @@ data scientist or ML engineer would notice first.
 
 ## 1. Critical
 
-### C1 — The reliability profile can be confidently wrong
+### C1 — Source-copy sensitivity masqueraded as a feature-removal failure
 
-**Finding:** the restricted-feature audit released **13 A/B decisions and all 13
-were wrong** in the 100-replication `frej_050` extension, and **14/14 were
-wrong** in a new-seed replication. The true candidate advantage was ~0.53% of cost; the estimate put it ~7% worse. Bootstrap, cost
-stress, and full-policy checks all agreed with the wrong sign.
+**Finding:** the original Kaggle protected frame at 100 `frej_050`
+replications released **15 A/B decisions, all 15 correct**. The OpenML copy
+failed with **both** protected and restricted features: **14/14** and **13/13**
+wrong. The true ranking changes across the two copies (keep incumbent 100/100
+vs prefer candidate 100/100).
 
-**Why it matters:** this is the project's central safety claim, and it fails on
-the protected-attribute-free feature set. A reviewer will ask why the profile is
-called decision-grade.
+**Why it matters:** the 13/13 result cannot be attributed to removing protected
+attributes. The raw source/rebuild pipeline is a first-order reliability
+variable, and the original project did not pin it. A reviewer will ask which
+copy produced the headline.
 
-**Status: Open (root cause); seed replication fixed.** Reported in `RESTRICTED_FEATURE_AUDIT.md`, paper, README, and
-`CLAIMS.md`; D20 stops the BAF-suite audit. A guard is proposed but not enabled.
+**Status: Open.** The negative result is now labeled as an OpenML-copy failure,
+not a clean feature-removal experiment. The exact Kaggle version and both
+same-source feature sets remain unresolved.
 
-### C2 — Protected attributes remain in the default feature pipeline
+### C2 — Protected attributes remain in the legacy feature pipeline
 
 **Finding:** the original scores and several legacy configs use `customer_age`,
 `employment_status`, and `income`. `prepare_baf.py` now excludes them by default;
@@ -40,18 +43,19 @@ labeled; the full restricted rerun of every paper experiment is not done.
 ### C3 — The BAF source version is not pinned
 
 **Finding:** `BENCHMARK_PROVENANCE.md` records a raw SHA but not the Kaggle
-version. The restricted frame came from a different public copy; the raw hash
-differs.
+version. The restricted frame came from OpenML and has a different raw hash; the
+source-copy control now shows this is not cosmetic.
 
-**Why it matters:** a reviewer cannot tell a version mismatch from a
-reproduction failure, and the index–label fix in Kaggle v2 is relevant.
+**Why it matters:** the source copy changes the true ranking and the audit
+outcome. A reviewer cannot tell a version mismatch from a method failure.
 
-**Status: Open.** Recorded as a release gate; no BAF-suite run until fixed.
+**Status: Open; now the top release gate.** No BAF-suite run or feature claim
+until both feature sets are rebuilt from one pinned raw file.
 
 ### C4 — `main` and the `v1.1.0` tag disagree
 
-**Finding:** the title, restricted negative result, license/plan changes, and
-paper updates are on `main`; `v1.1.0` points to an earlier commit.
+**Finding:** the title, source-copy control, license/plan changes, and paper
+updates are on `main`; `v1.1.0` points to an earlier commit.
 
 **Why it matters:** a reader who cites the tag gets different claims from a
 reader who cites `main`.
@@ -63,10 +67,11 @@ reader who cites `main`.
 ### H1 — “Zero false certifications” was under-powered
 
 **Finding:** the original audit released 2 decisions; 0/2 has a 95% upper bound
-of 78%. The original text treated it as a safety result.
+of 78%. A 100-replication `frej_050` extension released 15/15 correct, but that
+is still not a certification.
 
-**Status: Fixed.** Now reported as 0/2 with the interval, and the restricted
-13/13 failure is reported separately.
+**Status: Fixed.** Now reported as 0/2 with the interval, and the 15/15
+extension is reported with its own limits.
 
 ### H2 — Data-use/portfolio ambiguity
 
@@ -117,11 +122,11 @@ historical documents intentionally retain old numbers.
 ### H8 - Paper/README claim language overstates safety
 
 **Finding:** "zero false certifications" and "reliability profile" language
-survived after the restricted failure.
+survived after the source-copy failure.
 
 **Status: Partially fixed.** The paper abstract, limitations, README, RESULTS,
-CLAIMS, and RELEASE_STATUS now report the 13/13 failure; the final paper rewrite
-still needs to make the negative result the organizing result.
+CLAIMS, and RELEASE_STATUS now report the source-copy control; the paper's
+Results section names source sensitivity as the organizing result.
 
 ### H9 - False-certification bound formula was wrong for all-failure data
 
@@ -138,8 +143,9 @@ implemented; `tests/test_summarize_audit.py` covers 0/2, 5/5, and 13/13.
 
 ### M1 — 60-rep negative result vs 100-rep extension
 
-**Finding:** the first negative result was 5/5 on 20 `frej_050` draws. The
-100-draw extension is 13/13 first-20 reuse plus 8/8 new draws.
+**Finding:** the first OpenML negative result was 5/5 on 20 `frej_050` draws.
+The 100-draw extension is 13/13 (first-20 reuse plus 8/8 new), and a new seed
+is 14/14. The original Kaggle copy is 15/15 correct.
 
 **Status: Fixed.** Canonical docs use the 100-rep extension.
 
@@ -159,8 +165,8 @@ implemented; `tests/test_summarize_audit.py` covers 0/2, 5/5, and 13/13.
 
 ### M4 — No independent reproduction of the false certifications
 
-**Finding:** the 13/13 result is generated by this project; no independent
-reviewer has reproduced it.
+**Finding:** the source-copy control is generated by this project; no independent
+reviewer has reproduced either the 15/15 original or the 14/14 OpenML result.
 
 **Status: Blocked.** Needs an external reviewer or a second implementation.
 

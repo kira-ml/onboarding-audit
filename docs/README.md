@@ -69,7 +69,7 @@ disagree, the precedence in §5 applies.
 | [`DATA.md`](DATA.md) | The data card: provenance, split, limitations |
 | [`DATA_SOURCES.md`](DATA_SOURCES.md) | Dataset licensing, privacy, permitted use, and go/no-go |
 | [`DATA_USE_PLAN.md`](DATA_USE_PLAN.md) | The operational compliance, security, ethics, and publication rules for BAF |
-| [`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md) | The negative result after removing protected attributes: 13/13 wrong A/B releases |
+| [`RESTRICTED_FEATURE_AUDIT.md`](RESTRICTED_FEATURE_AUDIT.md) | Source-copy control: Kaggle 15/15 correct; OpenML 14/14 and 13/13 wrong |
 | [`BIAS_GUARD_PROPOSAL.md`](BIAS_GUARD_PROPOSAL.md) | The post-hoc materiality guard candidate; not yet enabled |
 | [`CRITICAL_AUDIT_2026-11-28.md`](CRITICAL_AUDIT_2026-11-28.md) | The current credibility issue log and status of fixes |
 | [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) | The verified benchmark rebuild: hashes, split, parameters, leakage controls |

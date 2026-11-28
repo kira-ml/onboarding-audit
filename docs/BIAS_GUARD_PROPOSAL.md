@@ -1,8 +1,8 @@
 # Bias Guard Proposal (Not Yet Enabled)
 
-**Status:** Post-hoc candidate, 2026-11-28. **Not a validated rule.**
+**Status:** Withdrawn, 2026-11-29. The source-copy control showed the 13 failures are not a clean feature-removal result. Do not enable.
 **Purpose:** address the restricted-feature false-certification failure.
-**Decision:** do not enable until pre-registered and tested on a fresh audit.
+**Decision:** withdrawn until a clean same-source ablation exists.
 
 ---
 

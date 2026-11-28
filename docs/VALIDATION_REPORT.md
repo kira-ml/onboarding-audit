@@ -53,12 +53,12 @@ The CI workflow runs the tests, the demo, the claim check, and the link check.
 | Gate integration in the report | `tests/test_report.py` | pass |
 | 20-row demo withholds estimates | `tests/test_report.py::test_report_withholds_point_estimate_on_small_log` | pass |
 | End-to-end demo | `tests/test_demo.py` | pass |
-| Headline numbers match the committed JSON | `scripts/check_claims.py`, `tests/test_claims.py` | pass (80/80) |
+| Headline numbers match the committed JSON | `scripts/check_claims.py`, `tests/test_claims.py` | pass (84/84) |
 | Double robustness | `scripts/double_robustness.py`, `tests/test_double_robustness.py` | pass |
 | Temporal stability | `scripts/temporal_stability.py`, `reports/temporal_stability.json` | pass (both months) |
 | Bounds widen with the `P0` standard error | `tests/test_estimators.py` | pass |
 | Decision reliability profile | `tests/test_reliability.py`, `tests/test_report.py`; memo §4.2 | pass |
-| Restricted-feature audit | 100-replication `frej_050` | **FAIL**: 13/13 A/B releases wrong (95% lower bound 79%) |
+| Source-copy control | 100-replication `frej_050` | **Confounded**: Kaggle 15/15 correct; OpenML protected 14/14 wrong; OpenML restricted 13/13 wrong |
 | F5 fields in the summary | `tests/test_metrics.py` | pass |
 
 ## 4. Identification gate

@@ -766,30 +766,28 @@ the code license does not relicense the data. This note is not legal advice.
 **Kill criteria:** The license changes, the raw version cannot be pinned, or a
 commercial use is proposed without permission → stop and re-review before use.
 
-## D20 — Hold the BAF suite after the restricted-feature failure
+## D20 — Hold the BAF suite after the source-copy control
 
-**Date:** 2026-11-28.
+**Date:** 2026-11-28; corrected 2026-11-29.
 **Status:** Accepted. The BAF-suite audit is stopped.
 
 **Context:** Removing `customer_age`, `employment_status`, and `income` from the
-score features preserved the main point-estimate conclusions (DR max bias 1.33%,
-coverage 92–95%, P(best) 60%), but the reliability audit failed: in
-`frej_050`, **5 of 5 A/B releases were wrong**. The true candidate advantage was
-about 0.53% of cost; the estimate put the candidate about 7% worse, and the
-bootstrap, cost stress, and full-policy check all agreed with the wrong sign.
+OpenML copy produced a 13/13 false-certification result. But the source-copy
+control showed the original Kaggle frame released 15/15 correct decisions, while
+the OpenML copy released 14/14 wrong **with the protected attributes included**
+and 13/13 wrong without them. The true ranking flips across copies. The 13/13
+result is therefore not attributable to protected-attribute removal.
 
-**Decision:** Do not run the BAF-suite audit as a success test. Do not claim the
-profile is safe, and do not tune a threshold until the 13 failures disappear.
-Redesign a materiality/bias guard, pre-register it, and test it on the restricted
-feature set with the failures included.
+**Decision:** Do not run the BAF-suite audit. Do not claim a protected-feature
+effect, and do not enable the 10% materiality guard. Pin the raw source and
+rebuild both feature sets from the same file; then rerun the audit.
 
-**Why:** This is the project's central distinction: a stable, calibrated-looking
-profile can still release a confident wrong decision when the effect is small and
-the outcome model is biased.
+**Why:** A source copy that changes the true ranking is a first-order reliability
+variable. Treating the OpenML failure as a feature-removal result would be a false
+attribution.
 
-**Kill criteria:** A proposed guard is evaluated only after seeing the audit
-result; or the restricted failures are excluded; or the paper continues to claim
-zero false certifications without qualification.
+**Kill criteria:** A proposed guard or feature claim is tested on a different raw
+copy; or the source is not pinned; or the paper omits the source-copy control.
 
 **Review date:** 2026-12-15.
 
