@@ -220,13 +220,13 @@ Stop the BAF work if any of these is true:
 
 ## 12. Pre-use checklist
 
-- [ ] Purpose is written and non-commercial.
-- [ ] Kaggle version and raw SHA-256 recorded.
-- [ ] License and citation captured in `DATA_SOURCES.md`.
-- [ ] `data/` is git-ignored; no raw data staged.
-- [ ] Audit config and metrics pre-registered.
-- [ ] Claims use “synthetic” and “robustness,” not “validation.”
-- [ ] No commercial pilot, paid engagement, or real decision is planned.
+- [x] Purpose is written and non-commercial.
+- [x] License and citation captured in `DATA_SOURCES.md`.
+- [x] `data/` is git-ignored; no raw data staged.
+- [x] Claims use “synthetic” and “robustness,” not “validation.”
+- [x] No commercial pilot, paid engagement, or real decision is planned.
+- [ ] Exact Kaggle version and raw SHA-256 pinned for the original frame.
+- [ ] Audit config, metrics, and guard pre-registered before the next run.
 - [ ] Owner approval recorded in `DECISIONS.md`.
 
 ## 13. Related documents

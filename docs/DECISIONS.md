@@ -792,3 +792,26 @@ result; or the restricted failures are excluded; or the paper continues to claim
 zero false certifications without qualification.
 
 **Review date:** 2026-12-15.
+
+## D21 — Do not tag a new release while the negative result is unresolved
+
+**Date:** 2026-11-29.
+**Status:** Accepted.
+
+**Context:** `main` contains the retitled paper, the data-use plan, the
+restricted-feature failure, and a proposed guard. `v1.1.0` is an earlier
+checkpoint. A new tag would invite readers to treat the negative result as
+settled or the guard as validated.
+
+**Decision:** Do not create `v1.2.0` (or any new tag) until:
+1. the 13/13 failure is independently reproduced or root-caused;
+2. the guard is pre-registered and tested;
+3. the paper is consistent with the tagged tree;
+4. at least one external reader has reviewed it, or a documented fallback
+   exists.
+
+**Why:** A tag is a durable public claim. The current tree is a working
+correction, not a validated release.
+
+**Kill criteria:** A reviewer finds the working tree inconsistent or the negative
+result irreproducible; then fix before tagging.

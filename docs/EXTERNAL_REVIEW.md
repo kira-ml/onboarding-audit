@@ -1,6 +1,6 @@
 # External Review Log
 
-**Status:** Open. No external reviewer is recorded as of 2026-11-26.
+**Status:** Open. No external reviewer is recorded as of 2026-11-29.
 **Purpose:** Record the two external readers required by the V1 definition of
 done, their objections, and the changes those objections force. This is the
 binding-constraint artifact: the project does not need another estimator before
@@ -8,7 +8,17 @@ this log has entries.
 
 ---
 
-## 1. Reviewer packet
+## 1. Current reviewer question
+
+The most useful reviewer question is no longer “is the estimator accurate?” It
+is:
+
+> The restricted-feature audit released 13 A/B decisions and all 13 were wrong in
+> `frej_050`, where the true effect was ~0.53% of cost. Is this a fundamental
+> limit of stability-only reliability profiles, and what bias or materiality
+> guard would you require before any release?
+
+## 1.1 Reviewer packet
 
 The ready-to-send cover note, shortlist template, 30-minute agenda, and outreach
 tracker are in [`REVIEWER_PACKET.md`](REVIEWER_PACKET.md). Send a short cover note

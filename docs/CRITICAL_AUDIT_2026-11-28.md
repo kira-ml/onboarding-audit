@@ -97,8 +97,7 @@ runtime refusal for a legacy config.
 **Finding:** `prepare_baf.py` writes `raw_path` and `output_path` into the
 provenance sidecar; those can leak local paths.
 
-**Status: Open.** Not committed in the restricted provenance (git-ignored), but
-the script should sanitize or use basenames.
+**Status: Fixed.** The provenance stores basenames, not absolute paths.
 
 ### H6 — CI did not run lint
 

@@ -297,9 +297,9 @@ def main() -> int:
     import sklearn
 
     provenance = {
-        "raw_path": str(args.raw),
+        "raw_path": args.raw.name,
         "raw_sha256": input_hash,
-        "output_path": str(args.out),
+        "output_path": args.out.name,
         "output_sha256": output_hash,
         "expected_sha256": EXPECTED_SHA256,
         "sha_match": output_hash == EXPECTED_SHA256,
