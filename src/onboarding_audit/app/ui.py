@@ -46,10 +46,8 @@ def _fmt_dt(value: str | None) -> str:
 def _fmt_duration(ms: int | None) -> str:
     if ms is None:
         return "—"
-    if ms < 1000:
-        return f"{ms} ms"
     if ms < 60_000:
-        return f"{ms / 1000:.1f} s"
+        return f"{ms / 1000:.2f} s"
     return f"{ms / 60_000:.1f} min"
 
 
@@ -138,6 +136,10 @@ def _configs(url: str) -> list[str]:
 def _go(page: str) -> None:
     st.session_state.page = page
     st.session_state.pop("pending_run", None)
+    if page == "Run detail" and st.session_state.get("run_id"):
+        st.query_params["run"] = st.session_state.run_id
+    elif page != "Run detail":
+        st.query_params.pop("run", None)
     st.rerun()
 
 
@@ -178,6 +180,8 @@ def _sidebar() -> str:
         "Workspace", PAGES, index=PAGES.index(st.session_state.page)
     )
     st.session_state.page = page
+    if page != "Run detail":
+        st.query_params.pop("run", None)
     st.sidebar.divider()
     st.sidebar.markdown(
         """
@@ -243,15 +247,12 @@ def _select_run(runs: list[dict], key: str) -> None:
         return
     frame = _run_frame(runs)
     event = st.dataframe(
-        frame,
+        frame[["created", "run", "status", "decision", "grade"]],
         hide_index=True,
         width="stretch",
         on_select="rerun",
         selection_mode="single-row",
         key=key,
-        column_config={
-            "rows": st.column_config.NumberColumn("rows", format="%d"),
-        },
     )
     selected_rows = event.selection.rows if event and event.selection else []
     if selected_rows:
@@ -297,7 +298,9 @@ def _overview() -> None:
         c1, c2 = st.columns(2)
         if c1.button("New evaluation", type="primary", width="stretch"):
             _go("New evaluation")
-        if c2.button("Run synthetic demo", width="stretch"):
+        if c2.button(
+            "Run demo", width="stretch", help="Run the committed synthetic case study"
+        ):
             try:
                 run = _client().create_demo()
             except ApiError as exc:
@@ -316,7 +319,7 @@ def _overview() -> None:
         st.subheader("Recent activity")
         if runs:
             st.dataframe(
-                _run_frame(runs)[["created", "run", "status", "decision", "grade"]],
+                _run_frame(runs)[["created", "run", "status", "decision"]],
                 hide_index=True,
                 width="stretch",
             )
@@ -505,18 +508,22 @@ def _decision_banner(run: dict) -> None:
         st.info(f"**Decision: {decision}.** {grade}")
 
     cols = st.columns(4)
-    cols[0].metric("Candidate cost", _fmt_num(candidate), help="Lower is better.")
+    cols[0].metric(
+        "Candidate", _fmt_num(candidate, 3), help="Expected cost. Lower is better."
+    )
     cols[1].metric(
-        "Incumbent cost",
-        _fmt_num(incumbent),
-        help="Lower is better.",
+        "Incumbent", _fmt_num(incumbent, 3), help="Expected cost. Lower is better."
     )
     cols[2].metric(
-        "Difference (candidate − incumbent)",
-        _fmt_num(difference),
-        help="Negative means the candidate has lower expected cost.",
+        "Difference",
+        _fmt_num(difference, 3),
+        help="Candidate minus incumbent. Negative means the candidate is cheaper.",
     )
-    cols[3].metric("P(candidate cheaper)", _fmt_pct(p_better))
+    cols[3].metric(
+        "P(better)",
+        _fmt_pct(p_better),
+        help="Estimated probability that the candidate has lower expected cost.",
+    )
     st.caption(
         f"95% difference interval: [{_fmt_num(ci_low)}, {_fmt_num(ci_high)}]. "
         "A confident A/B release is not a certification."
@@ -568,28 +575,14 @@ def _reliability_table(run: dict) -> None:
     if not dimensions:
         st.info("No reliability profile in this result.")
         return
-    rows = []
     for name, item in dimensions.items():
         if not isinstance(item, dict):
             continue
         status = str(item.get("status", "unknown"))
-        rows.append(
-            {
-                "dimension": name.replace("_", " ").title(),
-                "status": f"{STATUS_ICON.get(status, '❓')} {status}",
-                "evidence": item.get("evidence", ""),
-            }
-        )
-    st.dataframe(
-        pd.DataFrame(rows),
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "dimension": st.column_config.TextColumn("Dimension", width="medium"),
-            "status": st.column_config.TextColumn("Status", width="small"),
-            "evidence": st.column_config.TextColumn("Evidence", width="large"),
-        },
-    )
+        label = name.replace("_", " ").title()
+        left, right = st.columns([1, 2.6])
+        left.markdown(f"**{label}**  \n{STATUS_ICON.get(status, '❓')} {status}")
+        right.write(item.get("evidence", ""))
     reasons = profile.get("reasons") or []
     if reasons:
         st.markdown("**Why this grade**")
@@ -679,16 +672,22 @@ def _bootstrap_panel(run: dict) -> None:
     if not boot.get("available"):
         st.info("Bootstrap not available.")
         return
-    cols = st.columns(4)
-    cols[0].metric("Bootstrap reps", boot.get("n_boot"))
-    cols[1].metric(
-        "P(candidate cheaper)", _fmt_pct(boot.get("p_candidate_better_boot"))
+    boot_decision = str(boot.get("decision_boot", "—"))
+    short_decision = (
+        "candidate"
+        if "candidate" in boot_decision
+        else "incumbent"
+        if "incumbent" in boot_decision
+        else "—"
     )
-    cols[2].metric("Same direction", _fmt_pct(boot.get("same_direction_share")))
-    cols[3].metric("Decision", boot.get("decision_boot", "—"))
+    cols = st.columns(3)
+    cols[0].metric("Bootstrap reps", boot.get("n_boot"))
+    cols[1].metric("P(better)", _fmt_pct(boot.get("p_candidate_better_boot"), 0))
+    cols[2].metric("Agreement", _fmt_pct(boot.get("same_direction_share"), 0))
     st.caption(
-        f"Paired bootstrap interval [{_fmt_num(boot.get('ci_low'))}, "
-        f"{_fmt_num(boot.get('ci_high'))}]; {boot.get('method', '')}."
+        f"Bootstrap decision: {short_decision}. Paired interval "
+        f"[{_fmt_num(boot.get('ci_low'))}, {_fmt_num(boot.get('ci_high'))}]; "
+        f"{boot.get('method', '')}."
     )
 
 
@@ -700,8 +699,16 @@ def _bounds_panel(run: dict) -> None:
     cols = st.columns(4)
     cols[0].metric("P0 lower", _fmt_num(bounds.get("lower")))
     cols[1].metric("P0 upper", _fmt_num(bounds.get("upper")))
-    cols[2].metric("Unconditional lower", _fmt_num(bounds.get("lower_unconditional")))
-    cols[3].metric("Unconditional upper", _fmt_num(bounds.get("upper_unconditional")))
+    cols[2].metric(
+        "Full lower",
+        _fmt_num(bounds.get("lower_unconditional")),
+        help="Unconditional lower bound over the full population.",
+    )
+    cols[3].metric(
+        "Full upper",
+        _fmt_num(bounds.get("upper_unconditional")),
+        help="Unconditional upper bound over the full population.",
+    )
     st.caption(
         f"Rejected applications: {bounds.get('n_rejected', '—')}; "
         f"identified value: {_fmt_num(bounds.get('v_pop'))}."
@@ -723,7 +730,9 @@ def _calibration_panel(run: dict) -> None:
         st.markdown("**Propensity calibration**")
         cols = st.columns(3)
         cols[0].metric(
-            "Observed / expected", _fmt_num(prop.get("observed_expected_ratio"))
+            "O/E ratio",
+            _fmt_num(prop.get("observed_expected_ratio")),
+            help="Observed divided by expected observation rate.",
         )
         cols[1].metric("ECE", _fmt_num(prop.get("ece")))
         cols[2].metric("Rows", prop.get("n"))
@@ -736,20 +745,11 @@ def _audit_trail(run_id: str) -> None:
         st.error(str(exc))
         return
     if events:
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    {
-                        "time": _fmt_dt(e.get("created_at")),
-                        "level": e.get("level"),
-                        "event": e.get("message"),
-                    }
-                    for e in events
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
+        for event in events:
+            st.markdown(
+                f"**{_fmt_dt(event.get('created_at'))}** · "
+                f"`{event.get('level', 'info')}`  \n{event.get('message', '')}"
+            )
     else:
         st.info("No audit events.")
 
@@ -892,14 +892,14 @@ def _system() -> None:
     st.subheader("Architecture")
     st.code(
         """Browser
-  └─ Streamlit (port 8501)
-       └─ HTTP ─ FastAPI (port 8000)
-                   ├─ EvaluationService → report pipeline → artifacts/
-                   └─ SQLAlchemy → PostgreSQL (port 5433)
+  └─ Streamlit :8501
+       └─ HTTP → FastAPI :8000
+            ├─ EvaluationService → report → artifacts/
+            └─ SQLAlchemy → PostgreSQL :5433
 
-PostgreSQL tables
-  evaluation_runs   one row per run: inputs, parameters, decision, profile, memo
-  run_events        append-only audit trail (queued, started, completed, failed)""",
+Tables
+  evaluation_runs  metadata, parameters, decision, profile, memo
+  run_events       append-only audit trail""",
         language="text",
     )
 
@@ -943,6 +943,10 @@ def main() -> None:
         initial_sidebar_state="expanded",
     )
     _load_css()
+    run_param = st.query_params.get("run")
+    if run_param and "run_id" not in st.session_state:
+        st.session_state.run_id = run_param
+        st.session_state.page = "Run detail"
     page = _sidebar()
     if page == "Overview":
         _overview()
