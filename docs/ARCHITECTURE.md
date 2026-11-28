@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** Current-tree document (2026-11-28; v1.1.0 tag plus post-release negative result).
+**Status:** Current-tree document (2026-11-29; v1.1.0 tag plus post-release negative result and local web MVP).
 **Purpose:** Explain how the package is organized, how data flows from a
 decision log or the BAF frame to a report, and which invariants the code
 protects. This is the document to read before changing the implementation.
@@ -27,10 +27,14 @@ src/onboarding_audit/
   report.py       Arbitrary-log validation, evaluation, memo, JSON
   schema.py       Decision-log schema validation
   cli.py          `pilot`, `report`, `sensitivity`, `validate`, `demo`
+  app/            FastAPI + SQLAlchemy + Streamlit application layer
 ```
 
 The package is intentionally small and flat. There is no service, database, or
 web layer. The artifact is a reproducible evaluation library and CLI.
+
+For the PostgreSQL + FastAPI + Streamlit application layer, see
+[`WEB_MVP.md`](WEB_MVP.md).
 
 ## 2. Data flow
 

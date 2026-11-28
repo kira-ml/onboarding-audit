@@ -508,7 +508,7 @@ headline. The pre-registered H1–H6 remain the primary verdicts.
 
 ## 13. Negative controls
 
-`pytest -q`: **121 passed** in the current tree (92 at the v1.0.0 tag), including:
+`pytest -q`: **147 passed** in the current tree (92 at the v1.0.0 tag), including:
 
 - full-observation identity (IPW/DR equal the full mean when `e=1`);
 - full-audit identity (audit-only equals the approved mean);

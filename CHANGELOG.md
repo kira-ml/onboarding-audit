@@ -14,6 +14,17 @@
 - BAF-suite audit stopped (D20); the 10% materiality guard is withdrawn until a
   clean same-source ablation exists.
 
+### Added
+
+- Local PostgreSQL + FastAPI + Streamlit MVP: persisted run ledger, append-only
+  audit events, Alembic migrations, CHECK constraints, upload preflight, optional
+  bearer token, and a five-page operator console.
+- `docs/WEB_MVP.md`: schema contract, security boundary, runbook, and verification
+  record.
+- Application tests: repository constraints and state transitions, API validation
+  and security, real PostgreSQL pipeline integration, and Streamlit AppTest smoke
+  coverage. Current suite: **147 tests**.
+
 ## [1.1.0] — 2026-11-28
 
 Decision Reliability for Financial ML release. The product spine is now the

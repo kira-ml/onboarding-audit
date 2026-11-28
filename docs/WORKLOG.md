@@ -3,6 +3,45 @@
 **Status:** Historical state log; past entries are not updated. The current
 state is the last entry.
 
+## 2026-11-29 ? Local PostgreSQL + FastAPI + Streamlit MVP
+
+**Change:** built a local end-to-end application around the existing report
+pipeline. PostgreSQL 18 on port 5433 is the system of record; FastAPI owns
+validation, execution, and persistence; Streamlit is a thin HTTP client.
+
+**Database:** dedicated `onboarding_app` role and `onboarding_audit` /
+`onboarding_audit_test` databases. Alembic `0001_initial` and `0002_integrity`
+add the run ledger, event trail, indexes, and CHECK constraints. Startup verifies
+the Alembic head; `AUTO_CREATE_SCHEMA` is an explicit dev escape hatch only.
+The run status machine is enforced in the repository with row locks.
+
+**Boundary:** 200 MB per-file and 2M-row limits, extension and duplicate-column
+checks, required-column preflight, basename sanitization, SHA-256 hashes, cleanup
+of rejected uploads, optional bearer token, localhost CORS, security headers, and
+a dedicated non-superuser database role.
+
+**UI:** five Streamlit pages (overview, new evaluation, history, run detail,
+system), live polling for queued/running runs, decision and reliability views,
+cost-stress heatmap, memo/JSON downloads, and audit trail.
+
+**Bug found and fixed:** the JSON sanitizer converted finite floats to strings;
+the Streamlit completed-run test caught the resulting chart subtraction error.
+New runs store numeric JSON. The two pre-fix synthetic dev runs remain as legacy
+rows and will be cleared before the demo.
+
+**Verification:** 147 tests; 2 PostgreSQL integration tests; 2 Streamlit AppTest
+checks; real HTTP demo completed in ~0.5 s with `prefer candidate`, grade A, and
+a 9,178-character memo; `alembic check` clean; `ruff check` clean.
+
+**Decisions:** D22 (architecture) and D23 (local-only security; rotate the
+recovered superuser password).
+
+**Open:** no default authentication, in-process background worker, no load or
+failure-injection tests, no encryption at rest, no independent review.
+
+**Next:** clear the pre-fix dev rows, run one clean demo, then add idempotency and
+a durable worker before any remote or multi-user use.
+
 ## 2026-11-29 — Source-copy control overturns the feature interpretation
 
 **Change:** rebuilt BAF Base from the OpenML copy with protected attributes

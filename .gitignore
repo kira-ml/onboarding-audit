@@ -54,3 +54,9 @@ paper/main.xdv
 reports/demo_strategy/
 
 data/*.provenance.json
+
+# Local application secrets and dev database
+.env
+.pgdata/
+artifacts/
+uploads/

@@ -1,6 +1,6 @@
 # Testing
 
-**Status:** Current-tree document (2026-11-28; v1.1.0 tag plus post-release negative result).
+**Status:** Current-tree document (2026-11-29; v1.1.0 tag plus post-release negative result and local web MVP).
 **Purpose:** Explain what the test suite protects, how to run it, and which
 failure modes are not covered. Tests are part of the research claim: a
 correction that cannot pass a known-truth identity is not evidence.
@@ -13,8 +13,10 @@ correction that cannot pass a known-truth identity is not evidence.
 pytest -q
 ```
 
-Expected: **121 passed** in the current tree (92 at the v1.0.0 tag). The suite uses only synthetic or
-small in-memory data; it does not require `data/scored_test.parquet`.
+Expected: **147 passed** in the current tree (92 at the v1.0.0 tag). The core
+suite uses synthetic or small in-memory data and does not require
+`data/scored_test.parquet`. The application integration test requires a
+PostgreSQL `TEST_DATABASE_URL`; the Streamlit test requires the API on `:8000`.
 
 The headline numbers are also checked directly against the committed JSON:
 
@@ -22,7 +24,7 @@ The headline numbers are also checked directly against the committed JSON:
 python scripts/check_claims.py
 ```
 
-Expected: **27/27 checks passed**. This is the executable form of the claim
+Expected: **88/88 checks passed**. This is the executable form of the claim
 ledger's rule: every public number traces to a committed artifact.
 
 Optional:
@@ -31,6 +33,12 @@ Optional:
 pytest -q tests/test_estimators.py
 pytest -q -k "covariate or propensity"
 pytest -q --maxfail=1
+
+# Application tests (PostgreSQL role/database required)
+pytest -q tests/test_app_integration.py
+
+# Streamlit AppTest (API must be running on :8000)
+pytest -q tests/test_streamlit_app.py
 ```
 
 ## 2. Test philosophy
@@ -189,6 +197,21 @@ They protect the implementation, not the external validity of the simulation.
 - The renderer is the path used to regenerate the committed report from the
   JSON without rerunning the study.
 
+### Application tests
+
+| File | What it proves |
+|---|---|
+| `tests/test_app_repository.py` | Run creation, lifecycle events, duration, invalid transitions, and CHECK constraints |
+| `tests/test_app_service.py` | A real pipeline failure is persisted as `failed` with an error event |
+| `tests/test_app_api.py` | Upload validation, missing columns, size limit, filename sanitization, UUID errors, security headers, optional bearer token |
+| `tests/test_app_client.py` | The Streamlit client sends the expected multipart fields and filenames |
+| `tests/test_app_integration.py` | The real report pipeline runs through FastAPI against PostgreSQL and persists a completed profile, memo, hashes, and events |
+| `tests/test_streamlit_app.py` | Every Streamlit page renders without an exception; a completed run renders charts, tabs, memo, and audit trail |
+
+The integration test is skipped when `TEST_DATABASE_URL` is absent. The
+Streamlit test is skipped when the API is not running. CI starts PostgreSQL 18,
+migrates both databases, and runs the integration test.
+
 ## 4. What is not tested
 
 | Gap | Why it matters | Next step |
@@ -200,7 +223,11 @@ They protect the implementation, not the external validity of the simulation.
 | **No real-log test** | The report is tested on a synthetic 2,500-row log | Add a partner log or a public transaction log |
 | **No performance test** | The pilot is ~1.1k s for 700 replications; the report is fast | Add a timing smoke test if the CLI grows |
 | **No test that the memo numbers match the JSON** | The memo is generated from the same objects, but a formatting bug is possible | Add a snapshot test on a small log |
-| **CI is basic** | The workflow runs tests, the demo, and the link check on 3.10–3.12; it does not lint or type-check yet | Add `ruff` and `mypy` |
+| **No browser E2E** | AppTest exercises the Streamlit script but not a real browser session | Add Playwright against a running UI |
+| **No concurrency/load test** | The in-process worker and row locks are tested only sequentially | Add duplicate-task, worker-crash, and load tests |
+| **No auth/tenant test** | Optional bearer auth is covered; roles and tenants are not implemented | Add auth and authorization tests with the feature |
+| **No backup/restore test** | The ledger is durable in PostgreSQL but recovery is unexercised | Add a restore drill and documented RPO/RTO |
+| **No type-check** | Python types are not enforced statically | Add `mypy` or `pyright` to CI |
 
 ## 5. Adding a test
 

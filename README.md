@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![CI](https://github.com/kira-ml/onboarding-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/kira-ml/onboarding-audit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-121%20passed-2ea44f?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/tests-147%20passed-2ea44f?style=flat-square)](tests/)
 [![Version](https://img.shields.io/badge/version-1.1.0-6f42c1?style=flat-square)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-review%20release-f59e0b?style=flat-square)](docs/ROADMAP.md)
 
@@ -25,7 +25,7 @@ full-policy fragility, and operational readiness, with an explicit A–D grade.
 
 ---
 
-> **Status:** `v1.1.0` Decision Reliability pre-release. **121 tests pass.** The
+> **Status:** `v1.1.0` Decision Reliability pre-release. **147 tests pass.** The
 > documentation is research-ready; the revised IEEEtran draft is in
 > [`paper/main.pdf`](paper/main.pdf). This is a simulation on public
 > synthetic data — **not** a production system, **not** a Philippine bank
@@ -121,7 +121,7 @@ which is which.
 | **Audit design** | Random post-hoc verification of approved applications + shadow scoring |
 | **Decision reliability** | Bootstrap P(better)/stability, calibration, cost-stress stability, full-policy grade |
 | **Interface** | Python package + `pilot`, `report`, `sensitivity`, `validate` CLI |
-| **Status** | v1.1.0 Decision Reliability pre-release · 121 tests · external review open · not production |
+| **Status** | v1.1.0 Decision Reliability pre-release · 147 tests · external review open · not production |
 
 ## Headline results
 
@@ -212,6 +212,26 @@ it exercises the estimated-propensity path and the identification gate. The
 20-row sample log is a schema smoke example; at that size the gate correctly
 reports **“Not identified”** and withholds the point estimates.
 
+### Run the web MVP
+
+The repository includes a local PostgreSQL + FastAPI + Streamlit application
+around the same report pipeline. The API owns validation, execution, persistence,
+and the audit trail; Streamlit is a thin client.
+
+```bash
+pip install -e ".[app,dev]"
+cp .env.example .env                 # set DATABASE_URL and TEST_DATABASE_URL
+alembic upgrade head
+uvicorn onboarding_audit.app.api:app --reload --port 8000
+# second terminal
+streamlit run --server.address 127.0.0.1 streamlit_app.py
+```
+
+Open `http://127.0.0.1:8501` and run the synthetic demo. The database contract,
+security boundary, runbook, and verification record are in
+[`docs/WEB_MVP.md`](docs/WEB_MVP.md). The app is local research software: no
+authentication by default, no durable worker, and no production-readiness claim.
+
 ### Reproduce the benchmark
 
 The BAF test file is **local and gitignored** (see [`docs/DATA.md`](docs/DATA.md)).
@@ -297,7 +317,7 @@ onboarding-audit/
 ├── configs/pilot.yaml     # pre-registered pilot configuration
 ├── docs/                  # research, methods, schema, audit, engineering
 ├── reports/               # committed pilot and sensitivity outputs
-├── tests/                 # 121 tests, including negative controls
+├── tests/                 # 147 tests, including negative controls
 ├── examples/              # synthetic log + CLI walkthrough
 ├── paper/                 # research notes; not a paper draft
 ├── data/                  # local processed BAF file (gitignored)
@@ -305,6 +325,10 @@ onboarding-audit/
 ├── CITATION.cff
 └── LICENSE
 ```
+
+The application layer lives in `src/onboarding_audit/app/`, with `alembic.ini`,
+`migrations/`, and `streamlit_app.py` at the repository root. See
+[`docs/WEB_MVP.md`](docs/WEB_MVP.md).
 
 ## Research design
 
@@ -351,7 +375,8 @@ discipline, not a new estimator. The closest work is mapped in
 | Decision reliability profile | **Implemented** | Bootstrap stability, calibration, cost stress, full-policy, A–D grade in memo §4.2 and JSON |
 | Reliability audit | **Implemented** | Per-replication grades, false certifications, abstention; `configs/reliability_audit.yaml` |
 | Documentation set | **Implemented** | Methods, results, claims, threats, decisions, reproducibility, architecture, testing |
-| Test suite | **Implemented** | 121 tests, including negative controls |
+| Test suite | **Implemented** | 147 tests, including negative controls |
+| Local web MVP | **Implemented** | PostgreSQL ledger, FastAPI orchestration, Streamlit console; local-only, no durable worker |
 | FiFAR capacity/analyst layer | **Planned** | Richer review-queue and analyst model |
 | Real bank / Philippine log | **Planned** | Partner needed; the public benchmark is the current evidence |
 | Bootstrap / randomization inference | **Planned** | Heavy-tail coverage in the covariate scenarios |
@@ -366,7 +391,7 @@ discipline, not a new estimator. The closest work is mapped in
 | Limitation | What it means |
 |---|---|
 | **Simulation on BAF** | Public synthetic data; the results are a benchmark, not a production estimate |
-| **Protected attributes in feature set** | `customer_age`, `employment_status`, and `income` are included; the model is research-only and needs a restricted-feature rerun or reviewed exception before any deployment or fairness claim |
+| **Protected attributes (legacy frame)** | The archived v1.1.0 frame includes `customer_age`, `employment_status`, and `income`; the current pipeline excludes them by default. The feature effect is not identified, so no deployment or fairness claim is made |
 | **No Philippine bank data** | The local hook is motivational; the cost, capacity, and delay parameters are not calibrated to a specific institution |
 | **Cost matrix is assumed** | Normalized and sensitivity-tested, not a bank's accounting |
 | **Reject margin is bounded** | Not point-identified; the bounds are **not** confidence intervals |
@@ -395,7 +420,7 @@ onboarding-audit demo --out reports/demo_reliability
 python scripts/check_claims.py
 ```
 
-Expected: **121 passed**, the demo memo, and **88/88** claim checks.
+Expected: **147 passed**, the demo memo, and **88/88** claim checks.
 
 ## Documentation
 
@@ -403,6 +428,7 @@ Expected: **121 passed**, the demo memo, and **88/88** claim checks.
 |---|---|
 | [`docs/PROBLEM.md`](docs/PROBLEM.md) | The evidence-backed problem brief and the Philippine context |
 | [`docs/METHODS.md`](docs/METHODS.md) | Estimand, identification, estimators, simulation, metrics |
+| [`docs/WEB_MVP.md`](docs/WEB_MVP.md) | PostgreSQL schema, API/UI architecture, security boundary, runbook |
 | [`docs/RELIABILITY.md`](docs/RELIABILITY.md) | The Decision Reliability Profile: dimensions, grade rules, evidence, limits |
 | [`docs/TECHNICAL_NOTE.md`](docs/TECHNICAL_NOTE.md) | The identification argument, influence functions, bounds proof, and evidence tiers |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | Consolidated measured findings and H1–H6 verdicts |

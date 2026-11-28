@@ -2,8 +2,8 @@
 
 **Current tag:** `v1.1.0`, 2026-11-28.
 **`main` is ahead of the tag:** it includes the retitled paper, the data-use
-plan, and the restricted-feature negative result. The `v1.1.0` tag does not
-include those changes.
+plan, the restricted-feature negative result, and the local PostgreSQL +
+FastAPI + Streamlit MVP. The `v1.1.0` tag does not include those changes.
 **Previous tags:** `v1.0.2` (2026-11-27), `v1.0.1` (2026-11-26), and `v1.0.0` (2026-11-22).
 **Public-release gate:** **NOT MET.**
 **Publication decision:** published as a GitHub **pre-release tag** `v1.1.0`
@@ -34,11 +34,12 @@ The V1 plan and its definition of done are in [`V1/README.md`](V1/README.md).
 
 | Gate | Status | Evidence |
 |---|---|---|
-| Tests pass | **pass** (121 at `v1.1.0`; 101 at `v1.0.2`; 92 at `v1.0.0`) | `pytest -q` |
+| Tests pass | **pass** (147 on `main`; 121 at `v1.1.0`; 101 at `v1.0.2`; 92 at `v1.0.0`) | `pytest -q` |
 | Claim checks | **pass** (88/88) | `python scripts/check_claims.py` |
 | Link check | **pass** (0 missing) | `python scripts/check_links.py` |
 | Benchmark hash reproduced | **pass** | [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) |
-| Kaggle version pin | **open** | raw SHA recorded; exact Kaggle version not yet pinned |
+| Kaggle version pin | **partial** | raw SHA and Kaggle version 2 recorded; no independent version-metadata capture; [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) |
+| Web MVP (PostgreSQL + FastAPI + Streamlit) | **pass (local)** | 147 tests, 2 PostgreSQL integration tests, 2 Streamlit AppTest checks; [`WEB_MVP.md`](WEB_MVP.md) |
 | Observation sweep | **pass** | [`V1/EXPERIMENTS.md`](V1/EXPERIMENTS.md) |
 | F5 recorded | **pass** (narrow fail, widened pass) | [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md) §6 |
 | Identification gate | **pass** | `tests/test_gates.py` |

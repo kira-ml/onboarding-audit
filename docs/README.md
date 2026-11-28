@@ -15,7 +15,7 @@ disagree, the precedence in §5 applies.
 | **A fintech practitioner** | [`PROBLEM.md`](PROBLEM.md) → [`SCHEMA.md`](SCHEMA.md) → [`AUDIT_DESIGN.md`](AUDIT_DESIGN.md) → [`REPORT_USAGE.md`](REPORT_USAGE.md) → [`PILOT_PROTOCOL.md`](PILOT_PROTOCOL.md) → [`BSP_MAPPING.md`](BSP_MAPPING.md) |
 | **A model-risk reviewer** | [`MODEL_CARD.md`](MODEL_CARD.md) → [`RELIABILITY.md`](RELIABILITY.md) → [`CLAIMS.md`](CLAIMS.md) → [`THREATS.md`](THREATS.md) → [`PILOT_PROTOCOL.md`](PILOT_PROTOCOL.md) → [`REPORT_USAGE.md`](REPORT_USAGE.md) |
 | **A researcher / paper writer** | [`PROBLEM.md`](PROBLEM.md) → [`METHODS.md`](METHODS.md) → [`PILOT_SPEC.md`](PILOT_SPEC.md) → [`RESULTS.md`](RESULTS.md) → [`CLAIMS.md`](CLAIMS.md) → [`THREATS.md`](THREATS.md) → [`RELATED_WORK.md`](RELATED_WORK.md) → [`REFERENCES.md`](REFERENCES.md) → [`../paper/README.md`](../paper/README.md) |
-| **An engineer / contributor** | [`ARCHITECTURE.md`](ARCHITECTURE.md) → [`TESTING.md`](TESTING.md) → [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) → [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
+| **An engineer / contributor** | [`ARCHITECTURE.md`](ARCHITECTURE.md) → [`WEB_MVP.md`](WEB_MVP.md) → [`TESTING.md`](TESTING.md) → [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) → [`../CONTRIBUTING.md`](../CONTRIBUTING.md) |
 | **Preparing an interview** | [`ONE_PAGER.md`](ONE_PAGER.md) → [`COMMUNICATION.md`](COMMUNICATION.md) → [`FAQ.md`](FAQ.md) → [`GLOSSARY.md`](GLOSSARY.md) |
 | **Releasing the project** | [`PUBLICATION_CHECKLIST.md`](PUBLICATION_CHECKLIST.md) → [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) → [`CLAIMS.md`](CLAIMS.md) |
 
@@ -86,6 +86,7 @@ disagree, the precedence in §5 applies.
 | Document | Purpose |
 |---|---|
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Module map, data flow, invariants, extension points |
+| [`WEB_MVP.md`](WEB_MVP.md) | PostgreSQL schema, FastAPI/Streamlit architecture, security, runbook |
 | [`TESTING.md`](TESTING.md) | Test strategy, coverage, gaps |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Environment, data, commands, seeds, outputs, runtime |
 | [`EVALS.md`](EVALS.md) | After-action reviews and process rule changes |

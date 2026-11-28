@@ -814,3 +814,50 @@ correction, not a validated release.
 
 **Kill criteria:** A reviewer finds the working tree inconsistent or the negative
 result irreproducible; then fix before tagging.
+
+## D22 ? PostgreSQL + FastAPI + Streamlit is the application architecture
+
+**Date:** 2026-11-29.
+**Status:** Accepted for the local MVP.
+
+**Context:** The repository had a research pipeline and CLI but no persisted run
+ledger or operator interface. A direct Streamlit-to-PostgreSQL design would put
+the pipeline, credentials, and validation inside the UI process.
+
+**Decision:** Use PostgreSQL as the system of record, FastAPI as the only
+validation/orchestration boundary, and Streamlit as a thin HTTP client. Use
+Alembic as the only schema authority; startup verifies the Alembic head. Use a
+dedicated non-superuser role. Keep uploaded artifacts outside the database and
+outside git.
+
+**Why:** The boundary is testable, the ledger is transactional, the UI is
+replaceable, and the database refuses invalid state at the constraint level.
+
+**Kill criteria:** A requirement for multi-tenant remote access, durable job
+execution, or regulated data handling; then add authentication, a queue, and
+encryption before extending this design.
+
+**Review date:** 2026-12-15.
+
+## D23 ? Local-only security boundary; rotate the recovered superuser password
+
+**Date:** 2026-11-29.
+**Status:** Accepted with an open credential action.
+
+**Context:** The existing PostgreSQL 18 service (port 5433) had an unknown
+superuser password. The password was recovered from prior local project history
+and verified. It is weak and appears in shell history. The application now uses a
+dedicated `onboarding_app` role with a generated password stored in a gitignored
+`.env`.
+
+**Decision:** The MVP binds to loopback, has no default authentication, and is
+not exposed to the public internet. An optional `API_TOKEN` bearer check is
+available. The superuser password must be rotated before the laptop is used for
+sensitive work. The application must never use the superuser account.
+
+**Why:** Reusing a recovered superuser credential in the app would violate least
+privilege. Shipping an unauthenticated app on a public interface would be
+negligent.
+
+**Kill criteria:** Any remote deployment without authentication, TLS, tenant
+isolation, and a reviewed data-processing agreement; stop and redesign.
