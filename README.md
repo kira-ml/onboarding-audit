@@ -243,6 +243,8 @@ PostgreSQL + FastAPI stack remains the root `streamlit_app.py` path.
 streamlit run app/streamlit_app.py
 ```
 
+Deployed demo: **https://decision-reliability-audit.streamlit.app/** (session-only; synthetic data).
+
 Deployment details are in the handoff [`TODO.md`](TODO.md) and
 [`docs/WEB_MVP.md`](docs/WEB_MVP.md).
 

@@ -42,6 +42,9 @@ transactional entry point.
 
 ## 1.1 Streamlit Cloud demo
 
+Deployed demo: **https://decision-reliability-audit.streamlit.app/** (session-only; synthetic data).
+
+
 `app/streamlit_app.py` is a cloud-only entrypoint. It sets `ONBOARDING_DEMO=1`
 and uses `DemoClient` instead of FastAPI. The demo runs `run_report` in-process
 on `examples/case_log.csv` and `examples/case_candidate.csv`, with results kept

@@ -357,10 +357,15 @@ def _overview() -> None:
     left, right = st.columns([1.1, 1])
     with left:
         st.subheader("Run an evaluation")
+        store = (
+            "keeps it only in this browser session"
+            if demo_mode()
+            else "persists the full result in PostgreSQL"
+        )
         st.write(
-            "Upload a decision log and a candidate score file. The backend runs "
-            "the committed report pipeline, persists the full result in "
-            "PostgreSQL, and returns a decision-reliability profile."
+            "Upload a decision log and a candidate score file. The engine runs "
+            f"the committed report pipeline, {store}, and returns a "
+            "decision-reliability profile."
         )
         c1, c2 = st.columns(2)
         if c1.button("New run", type="primary", width="stretch"):

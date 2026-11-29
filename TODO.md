@@ -1,8 +1,10 @@
 # TODO — Onboarding Audit handoff
 
 **Updated:** 2026-11-29
-**Latest commit:** `8a4fd78`
-**State:** local PostgreSQL + FastAPI + Streamlit MVP works; the new app is **not deployed to Streamlit Cloud**.
+**Latest commit:** `e4614ff`
+**State:** local PostgreSQL + FastAPI + Streamlit MVP works; the new app is
+**deployed as a session-only Streamlit Cloud demo** at
+`https://decision-reliability-audit.streamlit.app/`.
 
 ---
 
@@ -88,11 +90,10 @@ Do **not** deploy BAF raw data. Use `examples/case_log.csv` and
   - add `src` to `sys.path`;
   - set `ONBOARDING_DEMO=1`;
   - import `onboarding_audit.app.ui.main` and call it.
-- [x] Create `requirements.txt` for Streamlit Cloud with only the demo runtime:
-  `numpy`, `pandas`, `scipy`, `scikit-learn`, `pyarrow`, `PyYAML`,
-  `streamlit`, `plotly`, `requests`.
-- [x] Create `runtime.txt` with `python-3.12` (or the version the Cloud builder
-  confirms).
+- [x] `requirements.txt` for Streamlit Cloud: `numpy`, `pandas`, `scipy`,
+  `scikit-learn`, `PyYAML`, `streamlit`, `plotly`, `requests`; no `pyarrow`.
+- [x] Python 3.14 is the Cloud builder's current runtime; `runtime.txt` was
+  removed and the demo uses CSV only. `pyarrow` is not in cloud requirements.
 - [x] Remove `address` and `port` from `.streamlit/config.toml`; Cloud must bind
   its own port. Keep local loopback enforcement in `scripts/run_ui.ps1` and the
   README command:
@@ -107,30 +108,31 @@ Do **not** deploy BAF raw data. Use `examples/case_log.csv` and
 
 ### P0.4 Create the Cloud app
 
-- [ ] Open `https://share.streamlit.io/`.
-- [ ] Click **Create app**.
-- [ ] Repository: `kira-ml/onboarding-audit`.
-- [ ] Branch: `main`.
-- [ ] Main file path: `app/streamlit_app.py`.
-- [ ] App URL suggestion: `onboarding-audit` (or `onboarding-audit-demo` if taken).
-- [ ] Deploy and watch the build logs.
-- [ ] Open the deployed URL and verify:
+- [x] Open `https://share.streamlit.io/`.
+- [x] Click **Create app**.
+- [x] Repository: `kira-ml/onboarding-audit`.
+- [x] Branch: `main`.
+- [x] Main file path: `app/streamlit_app.py`.
+- [x] App URL: `https://decision-reliability-audit.streamlit.app/`.
+- [x] Deploy and watch the build logs.
+- [x] Open the deployed URL and verify:
   - overview loads;
   - **Run demo** completes;
   - detail, diagnostics, memo, and audit trail render;
-  - a browser upload of the two synthetic case files works.
-- [ ] Record the final URL in README, `docs/WEB_MVP.md`, and this TODO.
+  - [ ] a browser upload of the two synthetic case files in the cloud demo
+    (local upload is verified; cloud upload is not yet verified).
+- [x] Record the final URL in README, `docs/WEB_MVP.md`, and this TODO.
 
 If the build fails: read the Streamlit Cloud logs, pin conflicting versions in
-`requirements.txt`, confirm `runtime.txt`, and redeploy. Do not add local
+`requirements.txt` and redeploy. Do not add local
 PostgreSQL secrets to a public demo.
 
 ### P0.5 Definition of done
 
-- [ ] A public `*.streamlit.app` URL is listed under **My apps**.
-- [ ] It runs the synthetic demo without the laptop.
-- [ ] No BAF raw data, no customer data, no local `.env` secrets are deployed.
-- [ ] The app says "cloud demo; session-only" in the UI/documentation.
+- [x] A public `*.streamlit.app` URL is listed under **My apps**.
+- [x] It runs the synthetic demo without the laptop.
+- [x] No BAF raw data, no customer data, no local `.env` secrets are deployed.
+- [x] The app says "cloud demo; session-only" in the UI/documentation.
 
 ---
 
@@ -196,8 +198,7 @@ $env:PYTHONPATH="src"; alembic check
 ```
 
 Current verified state: **148 passed**, **88/88** claim checks, **0 missing links**,
-`ruff` clean, Alembic head `0002_integrity`. The cloud entrypoint is implemented
-and tested; the public Streamlit Cloud deployment is still pending.
+`ruff` clean, Alembic head `0002_integrity`. Public demo: **https://decision-reliability-audit.streamlit.app/**.
 
 Local restart:
 
@@ -223,7 +224,6 @@ Local restart:
 
 ## First action when resuming
 
-The implementation and tests are complete. Start with **P0.4**: create the
-Streamlit Cloud app from `kira-ml/onboarding-audit`, branch `main`, main file
-`app/streamlit_app.py`, then verify the deployed URL. Leave the old
-`delayed-label-fraud-decisioning` app alone unless you deliberately replace it.
+P0 is complete. Public demo: **https://decision-reliability-audit.streamlit.app/**. Next is the optional P1 hosted
+stack or P2 hardening. Leave the old `delayed-label-fraud-decisioning` app alone
+unless you deliberately replace it.
