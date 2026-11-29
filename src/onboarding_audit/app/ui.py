@@ -12,7 +12,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from .client import ApiClient, ApiError
-from .config import api_url
+from .config import api_url, demo_mode
+from .demo import DemoClient
 
 PAGES = ["Overview", "New evaluation", "Run history", "Run detail", "System"]
 
@@ -106,31 +107,68 @@ def _hero(title: str, subtitle: str) -> None:
     )
 
 
-def _client() -> ApiClient:
-    return ApiClient(st.session_state.get("api_url", api_url()))
+def _make_client(url: str):
+    if demo_mode():
+        return DemoClient()
+    return ApiClient(url)
+
+
+def _clear_caches() -> None:
+    _health_cached.clear()
+    _stats_cached.clear()
+    _runs_cached.clear()
+    _configs_cached.clear()
+
+
+def _client():
+    return _make_client(st.session_state.get("api_url", api_url()))
 
 
 @st.cache_data(ttl=5, show_spinner=False)
-def _health(url: str) -> dict:
+def _health_cached(url: str) -> dict:
     try:
         return ApiClient(url).health()
     except ApiError as exc:
         return {"status": "down", "error": str(exc)}
 
 
+def _health(url: str) -> dict:
+    if demo_mode():
+        return DemoClient().health()
+    return _health_cached(url)
+
+
 @st.cache_data(ttl=5, show_spinner=False)
-def _stats(url: str) -> dict:
+def _stats_cached(url: str) -> dict:
     return ApiClient(url).stats()
 
 
+def _stats(url: str) -> dict:
+    if demo_mode():
+        return DemoClient().stats()
+    return _stats_cached(url)
+
+
 @st.cache_data(ttl=5, show_spinner=False)
-def _runs(url: str, limit: int) -> list[dict]:
+def _runs_cached(url: str, limit: int) -> list[dict]:
     return ApiClient(url).list_runs(limit)
 
 
+def _runs(url: str, limit: int) -> list[dict]:
+    if demo_mode():
+        return DemoClient().list_runs(limit)
+    return _runs_cached(url, limit)
+
+
 @st.cache_data(ttl=30, show_spinner=False)
-def _configs(url: str) -> list[str]:
+def _configs_cached(url: str) -> list[str]:
     return ApiClient(url).configs()
+
+
+def _configs(url: str) -> list[str]:
+    if demo_mode():
+        return DemoClient().configs()
+    return _configs_cached(url)
 
 
 def _nav_changed() -> None:
@@ -157,27 +195,36 @@ def _sidebar() -> str:
         unsafe_allow_html=True,
     )
     st.sidebar.caption("Selective-label policy evaluation")
-    if "api_url" not in st.session_state:
-        st.session_state.api_url = api_url()
-    current_url = st.session_state.api_url
-    new_url = st.sidebar.text_input(
-        "API URL",
-        value=current_url,
-        help="FastAPI backend. Start it with uvicorn on this URL.",
-    ).rstrip("/")
-    if new_url and new_url != current_url:
-        st.session_state.api_url = new_url
-        st.cache_data.clear()
-        st.rerun()
+    demo = demo_mode()
+    if demo:
+        st.session_state.api_url = "demo"
+        st.sidebar.caption("Cloud demo \u00b7 in-process")
+    else:
+        if "api_url" not in st.session_state:
+            st.session_state.api_url = api_url()
+        current_url = st.session_state.api_url
+        new_url = st.sidebar.text_input(
+            "API URL",
+            value=current_url,
+            help="FastAPI backend. Start it with uvicorn on this URL.",
+        ).rstrip("/")
+        if new_url and new_url != current_url:
+            st.session_state.api_url = new_url
+            st.cache_data.clear()
+            st.rerun()
 
     health = _health(st.session_state.api_url)
     if health.get("status") == "ok":
-        st.sidebar.success("API connected")
-        schema = "schema ready" if health.get("schema") else "schema missing"
-        version = health.get("schema_version")
-        st.sidebar.caption(
-            f"PostgreSQL · {schema}" + (f" · {version}" if version else "")
-        )
+        st.sidebar.success("Demo ready" if demo else "API connected")
+        if demo:
+            st.sidebar.caption("Session-only runs \u00b7 no database")
+        else:
+            schema = "schema ready" if health.get("schema") else "schema missing"
+            version = health.get("schema_version")
+            st.sidebar.caption(
+                f"PostgreSQL \u00b7 {schema}"
+                + (f" \u00b7 {version}" if version else "")
+            )
     else:
         st.sidebar.error("API unavailable")
         st.sidebar.caption(str(health.get("error", "start the backend"))[:220])
@@ -327,8 +374,7 @@ def _overview() -> None:
                 st.error(str(exc))
             else:
                 st.session_state.run_id = run["id"]
-                _runs.clear()
-                _stats.clear()
+                _clear_caches()
                 st.toast("Demo evaluation queued")
                 _go("Run detail")
         st.caption(
@@ -439,8 +485,7 @@ def _new_evaluation() -> None:
             st.error(str(exc))
         else:
             st.session_state.run_id = run["id"]
-            _runs.clear()
-            _stats.clear()
+            _clear_caches()
             st.toast("Evaluation queued")
             _go("Run detail")
 
@@ -504,8 +549,7 @@ def _run_history() -> None:
     st.caption(f"{len(filtered)} of {len(runs)} runs")
     _select_run(filtered, "history")
     if st.button("Refresh"):
-        _runs.clear()
-        _stats.clear()
+        _clear_caches()
         st.rerun()
 
 
@@ -888,12 +932,20 @@ def _run_detail() -> None:
 
 
 def _system() -> None:
-    _hero(
-        "System",
-        "FastAPI owns evaluation orchestration and persistence. Streamlit is a "
-        "thin client. PostgreSQL stores runs, results, and audit events.",
-    )
-    url = st.session_state.api_url
+    demo = demo_mode()
+    if demo:
+        _hero(
+            "System",
+            "Cloud demo. The report pipeline runs in-process inside Streamlit; "
+            "runs are stored only in this browser session.",
+        )
+    else:
+        _hero(
+            "System",
+            "FastAPI owns evaluation orchestration and persistence. Streamlit is a "
+            "thin client. PostgreSQL stores runs, results, and audit events.",
+        )
+    url = st.session_state.get("api_url", "demo")
     health = _health(url)
     try:
         stats = _stats(url)
@@ -902,57 +954,89 @@ def _system() -> None:
         st.error(str(exc))
         return
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("API", "healthy" if health.get("status") == "ok" else "down")
-    c2.metric("Database", health.get("database", "—"))
-    c3.metric("Schema", "ready" if health.get("schema") else "missing")
-    st.caption(f"Backend: {url}")
-    st.link_button("Open API docs", f"{url}/docs")
+    if demo:
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Engine", "ready" if health.get("status") == "ok" else "down")
+        c2.metric("Store", health.get("database", "session"))
+        c3.metric("Schema", health.get("schema_version", "cloud-demo"))
+        st.info(
+            "This public demo uses the committed synthetic case study. Runs and "
+            "uploads disappear when the session ends. No PostgreSQL or FastAPI "
+            "server is used here."
+        )
+    else:
+        c1, c2, c3 = st.columns(3)
+        c1.metric("API", "healthy" if health.get("status") == "ok" else "down")
+        c2.metric("Database", health.get("database", "?"))
+        c3.metric("Schema", "ready" if health.get("schema") else "missing")
+        st.caption(f"Backend: {url}")
+        st.link_button("Open API docs", f"{url}/docs")
 
     st.subheader("Architecture")
-    st.code(
-        """Browser
-  └─ Streamlit :8501
-       └─ HTTP → FastAPI :8000
-            ├─ EvaluationService → report → artifacts/
-            └─ SQLAlchemy → PostgreSQL :5433
+    if demo:
+        st.code(
+            """Browser
+  ?? Streamlit (in-process)
+       ?? run_report ? temporary artifacts
+
+State
+  st.session_state  demo runs, events, memo, result JSON""",
+            language="text",
+        )
+    else:
+        st.code(
+            """Browser
+  ?? Streamlit :8501
+       ?? HTTP ? FastAPI :8000
+            ?? EvaluationService ? report ? artifacts/
+            ?? SQLAlchemy ? PostgreSQL :5433
 
 Tables
   evaluation_runs  metadata, parameters, decision, profile, memo
   run_events       append-only audit trail""",
-        language="text",
-    )
+            language="text",
+        )
 
     st.subheader("Runtime")
     cols = st.columns(3)
     cols[0].metric("Runs", stats.get("total", 0))
-    cols[1].metric(
-        "Avg duration",
-        _fmt_duration(stats.get("avg_duration_ms")),
-    )
+    cols[1].metric("Avg duration", _fmt_duration(stats.get("avg_duration_ms")))
     cols[2].metric("Configs", len(configs))
     st.write("Configs:", ", ".join(f"`{c}`" for c in configs))
 
     st.subheader("Commands")
-    st.code(
-        "alembic upgrade head\n"
-        "uvicorn onboarding_audit.app.api:app --reload --port 8000\n"
-        "streamlit run streamlit_app.py",
-        language="powershell",
-    )
+    if demo:
+        st.code("streamlit run app/streamlit_app.py", language="powershell")
+    else:
+        st.code(
+            "alembic upgrade head\n"
+            "uvicorn onboarding_audit.app.api:app --reload --port 8000\n"
+            "streamlit run --server.address 127.0.0.1 streamlit_app.py",
+            language="powershell",
+        )
     st.subheader("Operational limits")
-    st.markdown(
-        """
-        - Background execution is in-process. A production deployment should use a
-          durable queue (Celery/RQ/Arq) and a separate worker.
-        - There is no authentication or tenant isolation. Run locally; do not
-          expose this MVP to the public internet.
-        - The app stores uploaded files under `artifacts/` and full results in
-          PostgreSQL. Treat both as sensitive in a real deployment.
-        - The grade is a decision aid, not a certification or a fair-lending
-          opinion. Human review remains required.
-        """
-    )
+    if demo:
+        st.markdown(
+            """
+            - Runs and uploads are session-scoped; a refresh or redeploy clears them.
+            - The public demo must use synthetic data only. Do not upload customer data.
+            - The report pipeline runs in-process; there is no PostgreSQL or FastAPI here.
+            - The grade is a decision aid, not a certification or a fair-lending opinion.
+            """
+        )
+    else:
+        st.markdown(
+            """
+            - Background execution is in-process. A production deployment should use a
+              durable queue (Celery/RQ/Arq) and a separate worker.
+            - There is no authentication or tenant isolation. Run locally; do not
+              expose this MVP to the public internet.
+            - The app stores uploaded files under `artifacts/` and full results in
+              PostgreSQL. Treat both as sensitive in a real deployment.
+            - The grade is a decision aid, not a certification or a fair-lending
+              opinion. Human review remains required.
+            """
+        )
 
 
 def main() -> None:

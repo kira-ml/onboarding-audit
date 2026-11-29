@@ -40,6 +40,20 @@ transactional entry point.
 
 ---
 
+## 1.1 Streamlit Cloud demo
+
+`app/streamlit_app.py` is a cloud-only entrypoint. It sets `ONBOARDING_DEMO=1`
+and uses `DemoClient` instead of FastAPI. The demo runs `run_report` in-process
+on `examples/case_log.csv` and `examples/case_candidate.csv`, with results kept
+in `st.session_state`.
+
+- No PostgreSQL, FastAPI, or local `.env` is required.
+- Runs, uploads, memos, and events disappear when the browser session ends.
+- The public demo must use synthetic data only; do not upload customer data.
+- `requirements.txt` and `runtime.txt` are for Streamlit Cloud; they do not
+  install the local API stack.
+- The full durable stack remains `streamlit_app.py` + FastAPI + PostgreSQL.
+
 ## 2. Database contract
 
 ### 2.1 `evaluation_runs`
@@ -253,7 +267,7 @@ Verified on 2026-11-29:
 
 | Check | Result |
 |---|---|
-| `pytest -q` | **147 collected**; all pass with the API running; 1 Streamlit smoke is skipped without it |
+| `pytest -q` | **148 collected**; all pass with the API running; 1 Streamlit smoke is skipped without it |
 | `tests/test_app_integration.py` | 2 passed against PostgreSQL |
 | `tests/test_streamlit_app.py` | 2 passed with the API running |
 | Real HTTP demo | completed in ~0.5 s; `prefer candidate`; memo 9,178 chars |

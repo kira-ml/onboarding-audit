@@ -36,7 +36,7 @@ run, what passed, what failed, and what remains unverified.
 | OS | Windows 11 (local run) |
 | Package | `pip install -e ".[dev,baf]"` |
 | Test command | `pytest -q` |
-| Test result | **147 passed** in the current tree (92 at the `v1.0.0` tag) |
+| Test result | **148 passed** in the current tree (92 at the `v1.0.0` tag) |
 | Link check | `python scripts/check_links.py` → **0 missing links** |
 | CI | `.github/workflows/ci.yml`, Python 3.10–3.12; run 44918141562 green |
 

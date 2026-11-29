@@ -13,7 +13,7 @@ correction that cannot pass a known-truth identity is not evidence.
 pytest -q
 ```
 
-Expected: **147 passed** in the current tree (92 at the v1.0.0 tag). The core
+Expected: **148 passed** in the current tree (92 at the v1.0.0 tag). The core
 suite uses synthetic or small in-memory data and does not require
 `data/scored_test.parquet`. The application integration test requires a
 PostgreSQL `TEST_DATABASE_URL`; the Streamlit test requires the API on `:8000`.
@@ -206,6 +206,7 @@ They protect the implementation, not the external validity of the simulation.
 | `tests/test_app_api.py` | Upload validation, missing columns, size limit, filename sanitization, UUID errors, security headers, optional bearer token |
 | `tests/test_app_client.py` | The Streamlit client sends the expected multipart fields and filenames |
 | `tests/test_app_integration.py` | The real report pipeline runs through FastAPI against PostgreSQL and persists a completed profile, memo, hashes, and events |
+| `tests/test_streamlit_cloud_demo.py` | The `app/streamlit_app.py` cloud entrypoint runs the demo in-process without the API or PostgreSQL |
 | `tests/test_streamlit_app.py` | Every Streamlit page renders without an exception; a completed run renders charts, tabs, memo, and audit trail |
 
 The integration test is skipped when `TEST_DATABASE_URL` is absent. The

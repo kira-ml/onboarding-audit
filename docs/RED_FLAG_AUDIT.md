@@ -502,7 +502,7 @@ addressed, residual remains; **Disclosed** = explicitly stated, not resolved;
 
 | Check | Command | Result |
 |---|---|---|
-| Unit tests | `pytest -q` | **147 passed** |
+| Unit tests | `pytest -q` | **148 passed** |
 | Claim checks | `python scripts/check_claims.py` | **88/88** |
 | Link check | `python scripts/check_links.py` | **0 missing** |
 | Paper build | `tectonic paper/main.tex` | PDF written; 6 body + references; citations present |

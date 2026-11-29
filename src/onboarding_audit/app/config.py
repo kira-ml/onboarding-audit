@@ -60,6 +60,11 @@ def api_token() -> str:
     return os.getenv("API_TOKEN", "").strip()
 
 
+def demo_mode() -> bool:
+    """Run the Streamlit app in-process for Streamlit Community Cloud."""
+    return _flag("ONBOARDING_DEMO", False)
+
+
 def auto_create_schema() -> bool:
     """Explicit dev escape hatch; normal startup verifies Alembic head."""
     return _flag("AUTO_CREATE_SCHEMA", False)

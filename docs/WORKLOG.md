@@ -3,6 +3,20 @@
 **Status:** Historical state log; past entries are not updated. The current
 state is the last entry.
 
+## 2026-11-29 ? Streamlit Cloud demo entrypoint
+
+**Change:** added `app/streamlit_app.py`, `DemoClient`, `requirements.txt`, and
+`runtime.txt` so the UI can run on Streamlit Community Cloud without the local
+FastAPI server or PostgreSQL. Demo runs execute `run_report` in-process on the
+committed synthetic case files and live in `st.session_state`.
+
+**Verification:** 148 tests, including a cloud-entrypoint AppTest that clicks
+**Run demo** and checks the detail tabs. `ruff` clean.
+
+**Limit:** the cloud demo is session-only and public; no BAF raw data or
+customer data. The full durable stack remains the local PostgreSQL + FastAPI
+path. Deployment URL still pending.
+
 ## 2026-11-29 ? Local PostgreSQL + FastAPI + Streamlit MVP
 
 **Change:** built a local end-to-end application around the existing report
@@ -29,7 +43,7 @@ the Streamlit completed-run test caught the resulting chart subtraction error.
 New runs store numeric JSON. The two pre-fix synthetic dev runs remain as legacy
 rows and will be cleared before the demo.
 
-**Verification:** 147 tests; 2 PostgreSQL integration tests; 2 Streamlit AppTest
+**Verification:** 148 tests; 2 PostgreSQL integration tests; 2 Streamlit AppTest
 checks; real HTTP demo completed in ~0.5 s with `prefer candidate`, grade A, and
 a 9,178-character memo; a real browser file upload completed a 20,000-row run;
 `alembic check` clean; `ruff check` clean.
