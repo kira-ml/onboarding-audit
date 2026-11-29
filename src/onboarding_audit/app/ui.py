@@ -428,8 +428,9 @@ def _new_evaluation() -> None:
 
     with st.form("new_evaluation"):
         c1, c2 = st.columns(2)
-        log = c1.file_uploader("Decision log", type=["csv", "parquet"])
-        candidate = c2.file_uploader("Candidate scores", type=["csv", "parquet"])
+        file_types = ["csv"] if demo_mode() else ["csv", "parquet"]
+        log = c1.file_uploader("Decision log", type=file_types)
+        candidate = c2.file_uploader("Candidate scores", type=file_types)
         default_config = (
             configs.index("case_study.yaml") if "case_study.yaml" in configs else 0
         )

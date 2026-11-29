@@ -11,8 +11,6 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-import pyarrow.parquet as pq
-
 REQUIRED_LOG_COLUMNS = {
     "application_id",
     "decision_time",
@@ -25,6 +23,12 @@ REQUIRED_LOG_COLUMNS = {
 def _read_columns(path: Path) -> tuple[list[str], int]:
     suffix = path.suffix.lower()
     if suffix == ".parquet":
+        try:
+            import pyarrow.parquet as pq
+        except ImportError as exc:
+            raise ValueError(
+                "parquet support is not installed in this deployment; upload CSV"
+            ) from exc
         parquet = pq.ParquetFile(path)
         return list(parquet.schema_arrow.names), int(parquet.metadata.num_rows)
     if suffix == ".csv":
