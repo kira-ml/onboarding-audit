@@ -1,7 +1,7 @@
 # TODO — Onboarding Audit handoff
 
 **Updated:** 2026-11-29
-**Latest commit:** `c4980d5`
+**Latest commit:** `8a4fd78`
 **State:** local PostgreSQL + FastAPI + Streamlit MVP works; the new app is **not deployed to Streamlit Cloud**.
 
 ---
@@ -18,8 +18,10 @@
   system page, deep links (`/?run=<uuid>`), responsive stacking.
 - [x] Browser upload flow verified in real Chrome: 20,000-row synthetic run,
   grade A, `prefer candidate`, 0.92 s.
-- [x] 147 tests pass; 88/88 claim checks; 0 missing links; `ruff` clean;
+- [x] 148 tests pass; 88/88 claim checks; 0 missing links; `ruff` clean;
   `alembic check` clean.
+- [x] In-process Streamlit Cloud entrypoint (`app/streamlit_app.py`) and
+  `DemoClient`; cloud AppTest passes without the API or PostgreSQL.
 - [x] Generated report and memo are persisted in PostgreSQL and artifacts.
 
 ### Important distinction
@@ -46,62 +48,62 @@ Do **not** deploy BAF raw data. Use `examples/case_log.csv` and
 
 ### P0.1 Add an in-process demo client
 
-- [ ] Add `demo_mode()` to `src/onboarding_audit/app/config.py`
+- [x] Add `demo_mode()` to `src/onboarding_audit/app/config.py`
   (`ONBOARDING_DEMO`).
-- [ ] Add `DemoClient` to `src/onboarding_audit/app/client.py`.
+- [x] Add `DemoClient` to `src/onboarding_audit/app/client.py`.
   It must expose the same methods the UI uses:
   - `health`, `stats`, `configs`
   - `list_runs`, `get_run`, `get_events`, `get_memo`
   - `create_demo`, `create_run`
-- [ ] Store demo runs and events in `st.session_state` (per browser session).
-- [ ] For `create_demo`, call `run_report` on
+- [x] Store demo runs and events in `st.session_state` (per browser session).
+- [x] For `create_demo`, call `run_report` on
   `examples/case_log.csv` + `examples/case_candidate.csv` with
   `configs/case_study.yaml`, `capacity=0.05`, `observation_assumption="action"`,
   `propensity_model="action"`, `reliability_n_boot=100`.
-- [ ] Convert the report JSON/memo into the same run shape returned by the API,
+- [x] Convert the report JSON/memo into the same run shape returned by the API,
   including `decision`, `grade`, `reliability`, `comparison`, `memo_md`,
   hashes, timestamps, and events.
-- [ ] For `create_run`, save the Streamlit uploads to a temp directory, run the
+- [x] For `create_run`, save the Streamlit uploads to a temp directory, run the
   existing preflight checks, then call `run_report`; surface validation errors
   as `ApiError`.
-- [ ] Demo storage is session-only. Label this clearly: not durable, not
+- [x] Demo storage is session-only. Label this clearly: not durable, not
   PostgreSQL, not production.
 
 ### P0.2 Wire the UI
 
-- [ ] In `src/onboarding_audit/app/ui.py`, add `_make_client(url)` that returns
+- [x] In `src/onboarding_audit/app/ui.py`, add `_make_client(url)` that returns
   `DemoClient()` when demo mode is on, otherwise `ApiClient(url)`.
-- [ ] Bypass `st.cache_data` for demo `health`/`stats`/`runs`/`configs`; keep the
+- [x] Bypass `st.cache_data` for demo `health`/`stats`/`runs`/`configs`; keep the
   cached API path for local mode.
-- [ ] Replace `_runs.clear()` / `_stats.clear()` with a `_clear_caches()` helper
+- [x] Replace `_runs.clear()` / `_stats.clear()` with a `_clear_caches()` helper
   that clears the cached API functions.
-- [ ] Hide the API URL input in demo mode; show `Cloud demo · in-process`.
-- [ ] In the System page, show the in-process architecture instead of claiming
+- [x] Hide the API URL input in demo mode; show `Cloud demo · in-process`.
+- [x] In the System page, show the in-process architecture instead of claiming
   FastAPI/PostgreSQL, and hide the API docs button.
-- [ ] Keep the upload form and synthetic demo working.
+- [x] Keep the upload form and synthetic demo working.
 
 ### P0.3 Add the Cloud entrypoint and dependencies
 
-- [ ] Create `app/streamlit_app.py`:
+- [x] Create `app/streamlit_app.py`:
   - add `src` to `sys.path`;
   - set `ONBOARDING_DEMO=1`;
   - import `onboarding_audit.app.ui.main` and call it.
-- [ ] Create `requirements.txt` for Streamlit Cloud with only the demo runtime:
+- [x] Create `requirements.txt` for Streamlit Cloud with only the demo runtime:
   `numpy`, `pandas`, `scipy`, `scikit-learn`, `pyarrow`, `PyYAML`,
   `streamlit`, `plotly`, `requests`.
-- [ ] Create `runtime.txt` with `python-3.12` (or the version the Cloud builder
+- [x] Create `runtime.txt` with `python-3.12` (or the version the Cloud builder
   confirms).
-- [ ] Remove `address` and `port` from `.streamlit/config.toml`; Cloud must bind
+- [x] Remove `address` and `port` from `.streamlit/config.toml`; Cloud must bind
   its own port. Keep local loopback enforcement in `scripts/run_ui.ps1` and the
   README command:
   `streamlit run --server.address 127.0.0.1 streamlit_app.py`.
-- [ ] Add `tests/test_streamlit_cloud_demo.py` using `AppTest.from_file(
+- [x] Add `tests/test_streamlit_cloud_demo.py` using `AppTest.from_file(
   "app/streamlit_app.py")`; click **Run demo**; assert no exception and that the
   detail tabs render. This test must not need the API or PostgreSQL.
-- [ ] Run the full suite; expected **148 tests** after this test is added.
-- [ ] Update test counts in README, `docs/RELEASE_STATUS.md`, `docs/TESTING.md`,
+- [x] Run the full suite; expected **148 tests** after this test is added.
+- [x] Update test counts in README, `docs/RELEASE_STATUS.md`, `docs/TESTING.md`,
   `docs/WEB_MVP.md`, `CHANGELOG.md`, and `docs/WORKLOG.md`.
-- [ ] Commit and push.
+- [x] Commit and push.
 
 ### P0.4 Create the Cloud app
 
@@ -193,8 +195,9 @@ python scripts/check_links.py
 $env:PYTHONPATH="src"; alembic check
 ```
 
-Current verified state before the Cloud work: **147 passed**, **88/88** claim
-checks, **0 missing links**, `ruff` clean, Alembic head `0002_integrity`.
+Current verified state: **148 passed**, **88/88** claim checks, **0 missing links**,
+`ruff` clean, Alembic head `0002_integrity`. The cloud entrypoint is implemented
+and tested; the public Streamlit Cloud deployment is still pending.
 
 Local restart:
 
@@ -220,6 +223,7 @@ Local restart:
 
 ## First action when resuming
 
-Start with **P0.1**: implement `DemoClient`, then the Cloud entrypoint, run the
-new AppTest, and deploy. The old `delayed-label-fraud-decisioning` app should be
-left alone unless you deliberately want to replace it.
+The implementation and tests are complete. Start with **P0.4**: create the
+Streamlit Cloud app from `kira-ml/onboarding-audit`, branch `main`, main file
+`app/streamlit_app.py`, then verify the deployed URL. Leave the old
+`delayed-label-fraud-decisioning` app alone unless you deliberately replace it.
