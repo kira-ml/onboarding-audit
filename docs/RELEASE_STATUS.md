@@ -40,6 +40,7 @@ The V1 plan and its definition of done are in [`V1/README.md`](V1/README.md).
 | Benchmark hash reproduced | **pass** | [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) |
 | Kaggle version pin | **partial** | raw SHA and Kaggle version 2 recorded; no independent version-metadata capture; [`BENCHMARK_PROVENANCE.md`](BENCHMARK_PROVENANCE.md) |
 | Web MVP (PostgreSQL + FastAPI + Streamlit) | **pass (local)** | 148 tests, 2 PostgreSQL integration tests, 2 Streamlit AppTest checks; [`WEB_MVP.md`](WEB_MVP.md) |
+| Streamlit Cloud demo | **pass (session-only)** | <https://decision-reliability-audit.streamlit.app/>; synthetic data; in-process demo; [`WEB_MVP.md`](WEB_MVP.md) |
 | Observation sweep | **pass** | [`V1/EXPERIMENTS.md`](V1/EXPERIMENTS.md) |
 | F5 recorded | **pass** (narrow fail, widened pass) | [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md) §6 |
 | Identification gate | **pass** | `tests/test_gates.py` |

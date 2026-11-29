@@ -1,7 +1,7 @@
 # TODO — Onboarding Audit handoff
 
 **Updated:** 2026-11-29
-**Latest commit:** `e4614ff`
+**Latest verified commit:** `f309170`
 **State:** local PostgreSQL + FastAPI + Streamlit MVP works; the new app is
 **deployed as a session-only Streamlit Cloud demo** at
 `https://decision-reliability-audit.streamlit.app/`.
